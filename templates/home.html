@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="py-5 text-center">
+<div class="hero text-center">
+  <div class="hero-divider"></div>
   <h1 class="display-5 fw-bold">Find the opportunity abroad that fits you</h1>
-  <p class="lead text-muted col-lg-7 mx-auto">
+  <p class="lead col-lg-7 mx-auto mt-3">
     Build your profile, see which programs you are eligible for, and follow each application step by step.
   </p>
   {% if user.is_authenticated %}
-    <p class="text-muted">You are logged in as {{ user.email }}.</p>
+    <p class="text-muted mt-4">You are logged in as {{ user.email }}.</p>
   {% else %}
-    <a class="btn btn-primary btn-lg me-2" href="{% url 'register' %}">Get started</a>
-    <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}">Log in</a>
+    <div class="mt-4">
+      <a class="btn btn-primary btn-lg me-2" href="{% url 'register' %}">Get started</a>
+      <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}">Log in</a>
+    </div>
   {% endif %}
 </div>
 {% endblock %}
