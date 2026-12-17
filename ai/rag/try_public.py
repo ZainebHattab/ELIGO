@@ -2,10 +2,16 @@
 
 Usage: python -m ai.rag.try_public "question" [program_id]
 """
+import os
 import sys
 
-from ai import answer_question
-from ai.rag.answering import get_rag_mode
+import django
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+django.setup()  # needed for program_id: the resolver reads programs.models.Program
+
+from ai import answer_question  # noqa: E402
+from ai.rag.answering import get_rag_mode  # noqa: E402
 
 EXPECTED_KEYS = {"answer", "citations", "found"}
 CITATION_KEYS = {"source", "page", "url", "snippet"}

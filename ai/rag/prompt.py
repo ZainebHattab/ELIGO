@@ -39,11 +39,14 @@ def build_prompt(question: str, hits: list[Hit]) -> str:
         "Rules:\n"
         "- Every statement must be supported by a source: put its number in square brackets, like [1].\n"
         f"- If the sources do not contain the answer, reply with exactly {NOT_FOUND_TOKEN} and nothing else.\n"
-        "- Keep conditions and exceptions: never turn 'some', 'may', 'if required' or 'in certain cases' into 'all' or 'must'. "
-        "- If two sources or pages seem to say different things, say so briefly instead of merging them into one rule. "
-        "State the general rule first, then its conditions and exceptions.\n"
-        "If the answer depends on a program, a school or a call cycle, say what it depends on.\n"
-        "- Never guess dates, amounts or requirements, and do not add details (times, time zones, names) that are not written in the sources.\n"
+        "- Keep conditions and exceptions: never turn 'some', 'may', 'if required' or 'in certain cases' "
+        "into 'all' or 'must'. State the general rule first, then its conditions and exceptions.\n"
+        "- If two passages give different or incompatible conditions, say so openly: name the pages "
+        "(for example 'page 14 says X, page 9 says Y') and recommend the stricter reading. "
+        "Never write 'the source states' or 'the passages'; speak directly to the student.\n"
+        "- If the answer depends on a program, a school or a call cycle, say what it depends on.\n"
+        "- Never guess dates, amounts or requirements, and do not add details (times, time zones, names) "
+        "that are not written in the sources.\n"
         f"- Answer in {language}, in 1 to 4 short sentences.\n\n"
         f"SOURCES\n{sources}\n\nQUESTION\n{question}\n"
     )
@@ -60,8 +63,8 @@ def referenced_numbers(answer: str, n_hits: int) -> list[int]:
 
 
 def strip_markers(answer: str) -> str:
-    return " ".join(re.sub(r"\s*\[[\d,;\s]+\]", "", answer).split())
-
+    cleaned = re.sub(r"\s*\[[\d,;\s]+\]", "", answer).replace("*", "")
+    return " ".join(cleaned.split())
 
 def make_snippet(text: str, limit: int = 240) -> str:
     text = " ".join(text.split())

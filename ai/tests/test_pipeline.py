@@ -1,6 +1,6 @@
 from ai.rag.pipeline import run_answer
 from ai.rag.programs import ProgramRef
-from ai.rag.prompt import NOT_FOUND_TOKEN, build_prompt, detect_language, referenced_numbers
+from ai.rag.prompt import NOT_FOUND_TOKEN, build_prompt, detect_language, referenced_numbers,strip_markers
 from ai.rag.retrieval import Hit
 
 
@@ -51,6 +51,8 @@ def test_without_markers_all_retrieved_sources_are_cited_once_each():
     assert result["found"] is True
     assert [(c["page"]) for c in result["citations"]] == [3, 7]
 
+def test_strip_markers_removes_citation_numbers_and_asterisks():
+    assert strip_markers("Only *some* schools [1] ask for it [2, 3].") == "Only some schools ask for it."
 
 def test_empty_question_refuses_without_any_call():
     result = run_answer("   ", None, never, never, never)
@@ -108,4 +110,11 @@ def test_prompt_forbids_hardening_conditions_and_adding_details():
     assert "not written in the sources" in prompt
 
 def test_prompt_asks_to_flag_differing_pages():
-    assert "seem to say different things" in build_prompt("q", [make_hit()])
+    prompt = build_prompt("q", [make_hit()])
+    assert "different or incompatible conditions" in prompt
+    assert "name the pages" in prompt
+    assert "the stricter reading" in prompt
+
+def test_prompt_never_asks_the_model_to_say_the_source_states():
+    prompt = build_prompt("q", [make_hit()])
+    assert "Never write 'the source states'" in prompt

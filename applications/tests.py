@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
@@ -11,11 +13,16 @@ class ApplicationModelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = User.objects.create_user(email="student@demo.eligo", password="x")
-        scheme = FundingScheme.objects.create(slug="daad-test", name="DAAD", operator="DAAD", type="scholarship")
+        scheme = FundingScheme.objects.create(
+            slug="daad-test", name="DAAD", operator="DAAD", type="scholarship",
+            date_checked=date(2026, 11, 1),
+        )
         cls.program = Program.objects.create(
             slug="prg-test", name="Test program", operator="op", institution="uni",
             country="DE", opportunity_type="scholarship", scheme=scheme,
+            date_checked=date(2026, 11, 1),
         )
+
 
     def test_default_status_is_preparing(self):
         application = Application.objects.create(user=self.user, program=self.program)
