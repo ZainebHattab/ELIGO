@@ -9,4 +9,5 @@ urlpatterns = [
     path("profile/", include("profiles.urls")),
     path("programs/", include("programs.urls")),
     path("matches/", include("matching.urls")),
+        path("applications/", include("applications.urls")),
 ]
