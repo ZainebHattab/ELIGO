@@ -1,0 +1,89 @@
+# ai/data/sources/manifest.yaml
+# One entry per source file. url and date_checked are shown in the assistant's citations.
+
+- id: daad_master_entry
+  title: "DAAD Study Scholarships - Master Studies for All Academic Disciplines"
+  file: deutschlandstipendiumdatenbanken21148-scholarship-database.pdf
+  url: https://www.daad.de/go/en/stipa50026200
+  date_checked: 2026-10-25
+  scheme_slug: daad
+  program_slugs: [prg-d01, prg-d02]
+  # Does NOT show Tunisia, so it does not support D-M05 on its own.
+
+- id: eiffel_guide_2027
+  title: "Campus France Eiffel application guide 2027 V2"
+  file: guide_depot_candidatures_eiffel_2027_V2.pdf
+  url: https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf
+  date_checked: 2026-11-10
+  scheme_slug: campus_france_eiffel
+  program_slugs: [prg-e01]
+
+- id: eiffel_regulation_2027
+  title: "Campus France Eiffel scholarship regulations 2027 (English)"
+  file: reglementation_bourse_eiffel_2027_EN.pdf
+  url: https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027.pdf
+  date_checked: 2026-12-15
+  scheme_slug: campus_france_eiffel
+  program_slugs: [prg-e01]
+
+- id: sh_call_ba_ma_2027_28
+  title: "Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree)"
+  file: sh_call_ba_ma_2027_28.pdf
+  url: https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf
+  date_checked: 2026-12-15
+  scheme_slug: stipendium_hungaricum
+  cycle: sh_2027_28
+  program_slugs: [prg-s01]
+
+- id: sh_call_phd_2027_28
+  title: "Stipendium Hungaricum Call for Applications 2027/28 (doctoral)"
+  file: sh_call_phd_2027_28.pdf
+  url: https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf
+  date_checked: 2026-12-15
+  scheme_slug: stipendium_hungaricum
+  cycle: sh_2027_28
+  program_slugs: [prg-s07]
+
+- id: saarland_dsai_page
+  title: "Saarland University - M.Sc. Data Science and Artificial Intelligence"
+  file: saarland_dsai.txt
+  url: https://www.uni-saarland.de/studium/angebot/master/data-science.html
+  date_checked: 2026-12-15
+  scheme_slug: daad
+  program_slugs: [prg-d02]
+  note: "transcribed from screenshots of the official page"
+
+- id: tubingen_ml_page
+  title: "University of Tuebingen - Machine Learning: Admission and Application"
+  file: tubingen_ml.txt
+  url: https://uni-tuebingen.de/en/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/admission-and-application/
+  date_checked: 2026-12-15
+  scheme_slug: daad
+  program_slugs: [prg-d01]
+  note: "transcribed from screenshots of the official page"
+
+- id: paris_saclay_ai_page
+  title: "Universite Paris-Saclay - AI master track"
+  file: paris_saclay_ai.txt
+  url: https://ai-master.lisn.upsaclay.fr/
+  date_checked: 2026-12-15
+  scheme_slug: campus_france_eiffel
+  program_slugs: [prg-e01]
+
+- id: elte_cs_ai_page
+  title: "ELTE - Computer Science MSc, Artificial Intelligence specialization"
+  file: ELTE_MSc_Artificial_Intelligence_Engineering.txt
+  url: https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization
+  date_checked: 2026-12-15
+  scheme_slug: stipendium_hungaricum
+  program_slugs: [prg-s01]
+  note: "transcribed from screenshots of the official page"
+
+- id: szeged_phd_cs_page
+  title: "University of Szeged - PhD in Computer Science (SH course page)"
+  file: University_of_Szeged_PhD_Computer_Science.txt
+  url: https://apply.stipendiumhungaricum.hu/courses/course/1740
+  date_checked: 2026-12-15
+  scheme_slug: stipendium_hungaricum
+  program_slugs: [prg-s07]
+  note: "transcribed from screenshots of the official page"

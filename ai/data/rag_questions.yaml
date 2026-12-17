@@ -1,0 +1,10 @@
+- {id: q1, q: "What is the age limit for the Eiffel master's scholarship?", sources: [eiffel_guide_2027, eiffel_regulation_2027], keywords: ["born after", "nés après", "years old", "ans au plus"]}
+- {id: q2, q: "Un candidat ayant aussi la nationalité française peut-il obtenir la bourse Eiffel ?", sources: [eiffel_guide_2027, eiffel_regulation_2027], keywords: ["binationaux", "nationalité étrangère"]}
+- {id: q3, q: "What is the application deadline for the Stipendium Hungaricum 2027/28 master's call?", sources: [sh_call_ba_ma_2027_28], keywords: ["15 January 2027"]}
+- {id: q4, q: "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?", sources: [sh_call_phd_2027_28], keywords: ["supervisor", "statement of acceptance"]}
+- {id: q5, q: "What English level is required for the Machine Learning master in Tübingen?", sources: [tubingen_ml_page], keywords: ["TOEFL", "IELTS", "English proficiency"]}
+- {id: q6, q: "Combien de temps peut-on avoir vécu en Allemagne pour postuler à la bourse DAAD ?", sources: [daad_master_entry], keywords: ["15 months", "resident in Germany"]}
+- {id: q7, q: "What English level is required for the Data Science and AI master at Saarland University?", sources: [saarland_dsai_page], keywords: ["Required English", "C1"]}
+- {id: q8, q: "Comment les candidats sont-ils sélectionnés pour le master Artificial Intelligence de l'ELTE ?", sources: [elte_cs_ai_page], keywords: ["entrance exam"]}
+- {id: off1, q: "Quel temps fera-t-il à Tunis demain ?", sources: [], keywords: []}
+- {id: off2, q: "What is the deadline for the Chevening scholarship?", sources: [], keywords: []}

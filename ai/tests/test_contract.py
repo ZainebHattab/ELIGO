@@ -57,12 +57,17 @@ def test_results_are_independent_copies():
     assert sample_result()["reasons"] == evaluate_match(PROFILE, PROGRAM)["reasons"]
 
 
-def test_answer_question_shape_and_dont_know_state():
+def test_answer_question_shape_with_citation():
     r = answer_question("What is the deadline?", None)
     assert set(r) == {"answer", "citations", "found"}
-    assert r["found"] is False and r["citations"] == []
-    assert set(answer_question("x", 3)) == {"answer", "citations", "found"}
+    assert r["found"] is True and len(r["citations"]) == 1
+    assert set(r["citations"][0]) == {"source", "page", "url", "snippet"}
 
+
+def test_answer_question_dont_know_state():
+    r = answer_question("unknown", 3)
+    assert set(r) == {"answer", "citations", "found"}
+    assert r["found"] is False and r["citations"] == []
 
 def test_generation_shapes():
     assert set(generate_letter(PROFILE, PROGRAM)) == {"text"}

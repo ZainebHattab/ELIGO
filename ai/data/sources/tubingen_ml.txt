@@ -1,0 +1,80 @@
+##############################################################
+MACHINE LEARNING (M.Sc.)
+University of Tübingen, Germany
+##############################################################
+
+--- AT A GLANCE ---
+Next intake ............. Winter semester 2027/2028 (starts October 2027)
+Intake frequency ........ Once a year (winter semesters only)
+Application window ...... From February 2027 until April 30, 2027
+Application fee ......... None
+Application method ...... Online via ALMA portal (nothing to send by mail)
+Required English ........ TOEFL iBT >= 100 (or 5.0 new scale), IELTS Academic
+                          >= 7.0, or Cambridge CAE >= 180
+Min. grade .............. 2.0 (German scale, 1.0 = best) - HARD requirement
+Results ................. No fixed date; usually 4-6 weeks after the deadline
+Scholarships ............ None offered at the moment
+Contact ................. ml-master@inf.uni-tuebingen.de
+
+--- TUITION FEES ---
+Non-EU citizens: 1,500 EUR per semester + regular semester fees (~200 EUR).
+A list of exceptions exists on the university's tuition fees page.
+EU citizens: regular semester fees only.
+
+--- ENTRY REQUIREMENTS ---
+1. Bachelor's degree: at least 6 semesters and 180 ECTS, in a subject related
+   to machine learning (computer science, mathematics, physics, and related
+   fields), with a grade average of at least 2.0 (German system).
+2. Skills equivalent to the B.Sc. Computer Science at Tübingen:
+   - Mathematics (min. 27 ECTS; Tübingen's own bachelor has 33 ECTS):
+     one- and multidimensional analysis, linear algebra, and either
+     numerics or stochastics. Must include the ability to do proofs.
+   - Computer science (min. 18 ECTS), of which at least 6 ECTS in
+     algorithms and data structures; includes programming.
+   Between 27 and 33 ECTS in maths, level and content matter: include the
+   module descriptions of your math courses (only those pages).
+3. Letter of motivation (1-2 pages max, 1 page appreciated) + CV (1 page max).
+4. English certificate from the accepted list only (see below).
+
+--- ENGLISH PROOF (no exceptions, no late submission) ---
+Accepted ONLY:
+  - German Abitur with at least 6 (G8) or 7 (G9) years of English
+  - TOEFL iBT >= 100 (or 5.0 new scale)
+  - IELTS Academic, overall >= 7.0
+  - Cambridge CAE >= 180
+  - University entrance qualification from UK, Ireland, USA, Canada,
+    Australia or New Zealand
+TOEFL / IELTS / CAE certificates must be no more than 3 years old.
+English as medium of instruction in your bachelor does NOT replace the test.
+If the requirement is not met, the application is rejected without
+further processing. Upload only the certificate, no other material.
+
+--- DOCUMENTS TO UPLOAD (ALMA) ---
+- Bachelor's degree / transcript (or proof you will finish before October 2027)
+- Module descriptions for maths, programming, algorithms/data structures
+  courses only (NOT the whole module handbook)
+- Motivation letter (max 2 pages) + CV (max 1 page)
+- Valid English certificate
+- If credits are not ECTS: conversion to ECTS + short rationale sheet
+- Optional extras: recommendation letters (upload only, not by email),
+  GRE scores
+- APS certificate: required for a bachelor from China, India or Vietnam
+  (not needed if a later master's was obtained in another country)
+
+--- KEY FAQ POINTS ---
+- Not yet graduated: allowed if you will finish before October 2027; the
+  university may still reject if required courses are not completed yet.
+- Missing skills cannot be made up with extra courses at Tübingen
+  or with online courses (Coursera, edX, etc.); only university
+  certificates count.
+- Grade below 2.0 or less than 27 ECTS maths: not eligible, even with
+  strong ML experience.
+- Grade conversion (unofficial, non-binding, modified Bavarian formula):
+  (Nmax - Nyours) / (Nmax - Nmin) * 3 + 1
+  Nmax = best possible grade, Nmin = worst passing grade.
+  The official conversion is only done at application.
+- Transcripts are not pre-checked by the university.
+- Final decision is based on the overall affinity to the program.
+
+--- MY NOTES ---
+(add your own notes, fit assessment, missing documents, etc.)

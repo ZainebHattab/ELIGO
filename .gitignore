@@ -8,3 +8,5 @@ staticfiles/
 .ruff_cache/
 .idea/
 .vscode/
+ai/data/cache/
+media/
