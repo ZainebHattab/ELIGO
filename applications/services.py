@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import date
+
 from django.db import transaction
+from django.utils import timezone
 
 from programs.models import Program, RequiredDocument
+from programs.services import cycle_message, next_deadline
 
 from .models import Application, ChecklistItem
 
@@ -36,3 +41,35 @@ def start_application(user, program: Program) -> tuple[Application, bool]:
         ChecklistItem.objects.bulk_create(items, ignore_conflicts=True)
 
     return application, created
+
+@dataclass(frozen=True)
+class DeadlineInfo:
+    """What the tracker shows next to the deadline."""
+    deadline: date | None   # None = nothing to count down to
+    days_left: int | None   # None whenever deadline is None
+    message: str            # the one-line cycle message
+
+
+def deadline_info(program: Program, today: date | None = None) -> DeadlineInfo:
+    """Countdown only for an open cycle; otherwise the cycle message alone."""
+    today = today or date.today()
+    deadline = next_deadline(program, today)
+    days_left = (deadline - today).days if deadline else None
+    return DeadlineInfo(deadline, days_left, cycle_message(program, today))
+
+
+def set_item_done(item: ChecklistItem, done: bool) -> ChecklistItem:
+    """Tick or untick one checklist item and record when."""
+    item.is_done = done
+    item.done_at = timezone.now() if done else None
+    item.save(update_fields=["is_done", "done_at"])
+    return item
+
+
+def set_status(application: Application, status: str) -> Application:
+    """Change the application status. Any of the 3 values is allowed (a student may go back)."""
+    if status not in Application.Status.values:
+        raise ValueError(f"Unknown status: {status!r}")
+    application.status = status
+    application.save(update_fields=["status", "updated_at"])  # updated_at is auto_now: it must be listed
+    return application
