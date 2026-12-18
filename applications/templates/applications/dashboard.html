@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My applications - ELIGO{% endblock %}
+{% block content %}
+<div class="col-lg-8 mx-auto">
+  <h1 class="h3 mb-4">My applications</h1>
+
+  {% for row in rows %}
+    <a href="{% url 'application_detail' row.application.pk %}" class="card mb-3 text-decoration-none text-body">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h2 class="h6 mb-0">{{ row.application.program.name }}</h2>
+            <div class="text-muted small">{{ row.application.program.institution }}</div>
+          </div>
+          <span class="badge text-bg-primary">{{ row.application.get_status_display }}</span>
+        </div>
+        <div class="progress my-3" role="progressbar" aria-label="Documents completed"
+             aria-valuenow="{{ row.percent }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: {{ row.percent }}%"></div>
+        </div>
+        <div class="small text-muted">
+          {{ row.percent }}% of documents ready &middot;
+          {% if row.info.days_left is not None %}
+            {% if row.info.days_left == 0 %}deadline today{% else %}{{ row.info.days_left }} day{{ row.info.days_left|pluralize }} left{% endif %}
+          {% else %}
+            {{ row.info.message }}
+          {% endif %}
+        </div>
+      </div>
+    </a>
+  {% empty %}
+    <p class="text-muted">You have not started any application yet. Browse the <a href="/programs/">programs</a> and start one.</p>
+  {% endfor %}
+</div>
+{% endblock %}

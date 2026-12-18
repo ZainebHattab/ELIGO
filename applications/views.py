@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 from programs.models import Program
 
 from .models import Application, ChecklistItem
-from .services import deadline_info, set_item_done, set_status, start_application
+from .services import deadline_info, set_item_done, set_status, start_application,dashboard_rows
 
 
 def _own_application(request: HttpRequest, pk: int) -> Application:
@@ -63,3 +63,7 @@ def change_status(request: HttpRequest, pk: int) -> HttpResponse:
     else:
         messages.error(request, "Unknown status.")
     return redirect("application_detail", pk=application.pk)
+
+@login_required
+def dashboard(request: HttpRequest) -> HttpResponse:
+    return render(request, "applications/dashboard.html", {"rows": dashboard_rows(request.user)})

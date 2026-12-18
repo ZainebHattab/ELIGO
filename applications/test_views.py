@@ -7,7 +7,7 @@ from django.urls import reverse
 from programs.models import FundingScheme, Program, RequiredDocument
 
 from .models import Application
-from .services import start_application
+from .services import dashboard_rows, start_application
 
 TODAY = date(2026, 12, 18)
 
@@ -88,3 +88,51 @@ class TrackerViewTests(TestCase):
         self.client.post(reverse("application_status", args=[self.application.pk]), {"status": "won"})
         self.application.refresh_from_db()
         self.assertEqual(self.application.status, Application.Status.PREPARING)
+
+class DashboardTests(TestCase):
+    def setUp(self) -> None:
+        self.user = make_user("dash@example.com")
+        self.other = make_user("dash-other@example.com")
+        self.scheme = FundingScheme.objects.create(
+            slug="s", name="S", operator="Op", type="scholarship",
+            source_url="https://example.org", date_checked=TODAY,
+        )
+
+    def _program(self, slug: str, deadline: date | None) -> Program:
+        return Program.objects.create(
+            slug=slug, name=slug.upper(), country="DE", opportunity_type="scholarship",
+            scheme=self.scheme, track="master", degree_level_offered="master",
+            deadline=deadline, source_url="https://example.org", date_checked=TODAY,
+        )
+
+    def test_sorted_nearest_first_and_closed_last(self) -> None:
+        late = self._program("late", date(2027, 3, 1))
+        soon = self._program("soon", date(2027, 1, 15))
+        closed = self._program("closed", date(2026, 12, 1))
+        nodate = self._program("nodate", None)
+        for program in (late, closed, nodate, soon):
+            start_application(self.user, program)
+        slugs = [r.application.program.slug for r in dashboard_rows(self.user, TODAY)]
+        self.assertEqual(slugs, ["soon", "late", "closed", "nodate"])
+
+    def test_only_own_applications(self) -> None:
+        start_application(self.user, self._program("mine", date(2027, 1, 15)))
+        start_application(self.other, self._program("theirs", date(2027, 1, 15)))
+        slugs = [r.application.program.slug for r in dashboard_rows(self.user, TODAY)]
+        self.assertEqual(slugs, ["mine"])
+
+    def test_anonymous_is_redirected(self) -> None:
+        response = self.client.get(reverse("application_list"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("login", response.url)
+
+    def test_page_shows_own_application(self) -> None:
+        start_application(self.user, self._program("mine", date(2027, 1, 15)))
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("application_list"))
+        self.assertContains(response, "MINE")
+
+    def test_empty_state(self) -> None:
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("application_list"))
+        self.assertContains(response, "not started any application")

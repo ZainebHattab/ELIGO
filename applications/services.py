@@ -73,3 +73,21 @@ def set_status(application: Application, status: str) -> Application:
     application.status = status
     application.save(update_fields=["status", "updated_at"])  # updated_at is auto_now: it must be listed
     return application
+
+@dataclass(frozen=True)
+class DashboardRow:
+    application: Application
+    info: DeadlineInfo
+    percent: int
+
+
+def dashboard_rows(user, today: date | None = None) -> list[DashboardRow]:
+    """The user's applications, nearest deadline first; no countdown (closed/unknown) last."""
+    today = today or date.today()
+    applications = Application.objects.filter(user=user).select_related("program")
+    rows = [
+        DashboardRow(app, deadline_info(app.program, today), app.progress_percent)
+        for app in applications
+    ]
+    rows.sort(key=lambda r: (r.info.deadline is None, r.info.deadline or date.max, r.application.program.name))
+    return rows
