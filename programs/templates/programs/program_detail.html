@@ -10,7 +10,11 @@
   <p class="text-muted">{{ program.institution }} &middot; {{ program.get_country_display }} &middot; {{ program.scheme.name }}</p>
   <div class="alert alert-light border">{{ message }}</div>
   {% if user.is_authenticated %}
-  <p class="small text-muted">Matching will show here whether you are eligible.</p>
+    <p class="small text-muted">Matching will show here whether you are eligible.</p>
+    <form method="post" action="{% url 'application_start' program.pk %}" class="mb-3">
+      {% csrf_token %}
+      <button class="btn btn-primary btn-sm">Start or continue my application</button>
+    </form>
   {% else %}
   <div class="alert alert-primary">
     Want to know if you are eligible?

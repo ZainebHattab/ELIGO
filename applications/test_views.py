@@ -136,3 +136,31 @@ class DashboardTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse("application_list"))
         self.assertContains(response, "not started any application")
+
+class StartButtonTests(TestCase):
+    def setUp(self) -> None:
+        self.user = make_user("btn@example.com")
+        scheme = FundingScheme.objects.create(
+            slug="s", name="S", operator="Op", type="scholarship",
+            source_url="https://example.org", date_checked=TODAY,
+        )
+        self.program = Program.objects.create(
+            slug="p", name="P", country="DE", opportunity_type="scholarship", scheme=scheme,
+            track="master", degree_level_offered="master",
+            source_url="https://example.org", date_checked=TODAY,
+        )
+
+    def test_logged_in_sees_start_form(self) -> None:
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("program_detail", args=[self.program.slug]))
+        self.assertContains(response, reverse("application_start", args=[self.program.pk]))
+
+    def test_anonymous_does_not_see_start_form(self) -> None:
+        response = self.client.get(reverse("program_detail", args=[self.program.slug]))
+        self.assertNotContains(response, reverse("application_start", args=[self.program.pk]))
+
+    def test_click_creates_application_and_redirects_to_tracker(self) -> None:
+        self.client.force_login(self.user)
+        response = self.client.post(reverse("application_start", args=[self.program.pk]))
+        application = Application.objects.get(user=self.user, program=self.program)
+        self.assertRedirects(response, reverse("application_detail", args=[application.pk]))
