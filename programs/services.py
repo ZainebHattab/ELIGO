@@ -13,6 +13,21 @@ CHECK = "Check the official page before preparing."
 def _fmt(d: date) -> str:
     return f"{d.day} {d.strftime('%B %Y')}"
 
+def next_deadline(program: Program, today: date | None = None) -> date | None:
+    """The date a student must beat, or None when there is nothing to count down to.
+
+    Only an open cycle has one: it is the earliest of deadline and host_deadline,
+    or the next round on or after today when deadline_rounds is set.
+    """
+    today = today or date.today()
+    if program.cycle_status(today) != "open":
+        return None
+    if program.deadline_rounds:
+        candidates = [date.fromisoformat(d) for d in program.deadline_rounds]
+        candidates = [d for d in candidates if d >= today]
+    else:
+        candidates = [d for d in (program.deadline, program.host_deadline) if d]
+    return min(candidates) if candidates else None
 
 def cycle_message(program: Program, today: date | None = None) -> str:
     """One line shown next to the cycle status (dictionary v0.6, changes 42 and 43)."""
@@ -25,13 +40,9 @@ def cycle_message(program: Program, today: date | None = None) -> str:
         return f"{text} {CHECK}" if estimated else text
 
     if status == "open":
-        dates = [d for d in (program.deadline, program.host_deadline) if d]
-        if program.deadline_rounds:
-            dates = [date.fromisoformat(d) for d in program.deadline_rounds]
-            dates = [d for d in dates if d >= today]
-        if not dates:
+        nxt = next_deadline(program, today)
+        if nxt is None:
             return "Applications are open."
-        nxt = min(dates)
         if estimated:
             return f"The deadline is expected around {_fmt(nxt)}, based on this year. {CHECK}"
         return f"Apply before {_fmt(nxt)}."
