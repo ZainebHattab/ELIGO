@@ -99,7 +99,8 @@ def test_referenced_numbers_ignores_unknown_sources_and_handles_groups():
 
 def test_prompt_contains_sources_question_and_refusal_rule():
     prompt = build_prompt("What is the age limit?", [make_hit("a", 3), make_hit("b", 7)])
-    assert "[1] Title a (page 3)" in prompt and "[2] Title b (page 7)" in prompt
+    assert "[1] Title a (this text is from PAGE 3 of the document)" in prompt
+    assert "[2] Title b (this text is from PAGE 7 of the document)" in prompt
     assert "What is the age limit?" in prompt
     assert NOT_FOUND_TOKEN in prompt
     assert "ONLY the numbered sources" in prompt
