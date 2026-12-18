@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Assistant - ELIGO{% endblock %}
+{% block content %}
+<div class="col-lg-8 mx-auto">
+  <h1 class="h3 mb-3">Assistant</h1>
+
+  <form method="get" class="mb-3">
+    <label class="form-label" for="program-filter">Ask about</label>
+    <select id="program-filter" name="program" class="form-select" onchange="this.form.submit()">
+      <option value="">All programs</option>
+      {% for p in programs %}
+        <option value="{{ p.pk }}" {% if program and program.pk == p.pk %}selected{% endif %}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% for m in history %}
+    <div class="mb-3">
+      <div class="p-2 rounded bg-light"><strong>You:</strong> {{ m.question }}</div>
+      <div class="p-2 border rounded mt-1">
+        {% if m.found %}
+          {{ m.answer|linebreaksbr }}
+          {% if m.citations %}
+            <ul class="small text-muted mt-2 mb-0">
+              {% for c in m.citations %}
+                <li>
+                  {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}{% if c.page %}, p. {{ c.page }}{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% else %}
+          <span class="text-muted">I don't know. {{ m.answer }}</span>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No question yet. Ask about deadlines, documents or conditions of a program.</p>
+  {% endfor %}
+
+  {% if unavailable %}
+    <div class="alert alert-warning">The assistant is temporarily unavailable. Please try again in a few minutes.</div>
+  {% endif %}
+
+  <form method="post" class="mt-4">
+    {% csrf_token %}
+    {% if program %}<input type="hidden" name="program" value="{{ program.pk }}">{% endif %}
+    <textarea name="question" class="form-control mb-2" rows="3" maxlength="{{ max_length }}" required placeholder="Your question">{{ question }}</textarea>
+    <button class="btn btn-primary">Ask</button>
+  </form>
+</div>
+{% endblock %}
