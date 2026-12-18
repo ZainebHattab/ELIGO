@@ -2,17 +2,65 @@
 {% block title %}{{ application.program.name }} - ELIGO{% endblock %}
 {% block content %}
 <div class="col-lg-8 mx-auto">
-  <h1 class="h3">{{ application.program.name }}</h1>
-  <p class="text-muted">{{ application.get_status_display }}</p>
-  <ul class="list-group">
-    {% for item in items %}
-      <li class="list-group-item">{{ item.name }}
-        <span class="badge text-bg-light">{{ item.get_origin_display }}</span>
-        {% if item.note %}<div class="small text-muted">{{ item.note }}</div>{% endif %}
-      </li>
-    {% empty %}
-      <li class="list-group-item text-muted">No required documents listed for this program yet.</li>
-    {% endfor %}
-  </ul>
+  <h1 class="h3 mb-1">{{ application.program.name }}</h1>
+  <p class="text-muted">{{ application.program.institution }}</p>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h6">Deadline</h2>
+      {% if info.days_left is not None %}
+        <p class="mb-1">
+          <span class="badge {% if info.days_left <= 14 %}text-bg-danger{% elif info.days_left <= 30 %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+            {% if info.days_left == 0 %}Today{% else %}{{ info.days_left }} day{{ info.days_left|pluralize }} left{% endif %}
+          </span>
+          {{ info.deadline|date:"j F Y" }}
+        </p>
+      {% endif %}
+      <p class="text-muted small mb-0">{{ info.message }}</p>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h6">Status</h2>
+      <form method="post" action="{% url 'application_status' application.pk %}" class="btn-group" role="group">
+        {% csrf_token %}
+        {% for value, label in statuses %}
+          <button name="status" value="{{ value }}"
+                  class="btn btn-sm {% if application.status == value %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            {{ label }}
+          </button>
+        {% endfor %}
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h6">Documents: {{ done }} of {{ total }}</h2>
+      <progress class="w-100" value="{{ percent }}" max="100" aria-label="Documents completed"></progress>
+      <p class="small text-muted">{{ percent }}% complete</p>
+
+      {% for item in items %}
+        <div class="d-flex justify-content-between align-items-start border-top py-2">
+          <div>
+            <span {% if item.is_done %}class="text-decoration-line-through text-muted"{% endif %}>{{ item.name }}</span>
+            <span class="badge text-bg-light">{{ item.get_origin_display }}</span>
+            {% if item.note %}<div class="form-text">{{ item.note }}</div>{% endif %}
+            {% if item.is_done %}<div class="form-text">Done on {{ item.done_at|date:"j M" }}</div>{% endif %}
+          </div>
+          <form method="post" action="{% url 'application_item_toggle' application.pk item.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="done" value="{% if item.is_done %}0{% else %}1{% endif %}">
+            <button class="btn btn-sm {% if item.is_done %}btn-outline-secondary{% else %}btn-success{% endif %}">
+              {% if item.is_done %}Undo{% else %}Mark done{% endif %}
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">No documents listed for this program yet.</p>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 {% endblock %}
