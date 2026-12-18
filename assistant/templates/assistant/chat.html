@@ -2,7 +2,8 @@
 {% block title %}Assistant - ELIGO{% endblock %}
 {% block content %}
 <div class="col-lg-8 mx-auto">
-  <h1 class="h3 mb-3">Assistant</h1>
+  <h1 class="h3 mb-1">Assistant</h1>
+  <p class="text-muted small">Answers come only from the official documents indexed in ELIGO, with their sources. Always check the official page before applying.</p>
 
   <form method="get" class="mb-3">
     <label class="form-label" for="program-filter">Ask about</label>
@@ -12,8 +13,10 @@
         <option value="{{ p.pk }}" {% if program and program.pk == p.pk %}selected{% endif %}>{{ p.name }}</option>
       {% endfor %}
     </select>
+    <noscript><button class="btn btn-sm btn-outline-secondary mt-2">Apply</button></noscript>
   </form>
 
+  <div id="chat-history">
   {% for m in history %}
     <div class="mb-3">
       <div class="p-2 rounded bg-light"><strong>You:</strong> {{ m.question }}</div>
@@ -21,32 +24,61 @@
         {% if m.found %}
           {{ m.answer|linebreaksbr }}
           {% if m.citations %}
-            <ul class="small text-muted mt-2 mb-0">
+            <div class="small text-muted mt-2 mb-1">Sources</div>
+            <ul class="small mb-0">
               {% for c in m.citations %}
                 <li>
-                  {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}{% if c.page %}, p. {{ c.page }}{% endif %}
+                  {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer"{% if c.snippet %} title="{{ c.snippet }}"{% endif %}>{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}{% if c.page %}, p. {{ c.page }}{% endif %}
+                  {% if c.snippet %}<div class="text-muted chat-citation-snippet">&ldquo;{{ c.snippet }}&rdquo;</div>{% endif %}
                 </li>
               {% endfor %}
             </ul>
           {% endif %}
         {% else %}
-          <span class="text-muted">I don't know. {{ m.answer }}</span>
+          <div class="not-found">
+            <strong>I don't know based on the available sources.</strong>
+            <div class="small text-muted mt-1">Try another wording, pick a program above, or check the official page.</div>
+          </div>
         {% endif %}
       </div>
     </div>
   {% empty %}
     <p class="text-muted">No question yet. Ask about deadlines, documents or conditions of a program.</p>
   {% endfor %}
+  </div>
 
   {% if unavailable %}
-    <div class="alert alert-warning">The assistant is temporarily unavailable. Please try again in a few minutes.</div>
+    <div class="alert alert-warning" role="alert">The assistant is temporarily unavailable or took too long to answer. Please try again in a few minutes.</div>
   {% endif %}
 
-  <form method="post" class="mt-4">
+  <form method="post" class="mt-4 chat-form" id="chat-form">
     {% csrf_token %}
     {% if program %}<input type="hidden" name="program" value="{{ program.pk }}">{% endif %}
-    <textarea name="question" class="form-control mb-2" rows="3" maxlength="{{ max_length }}" required placeholder="Your question">{{ question }}</textarea>
-    <button class="btn btn-primary">Ask</button>
+    <label class="visually-hidden" for="question">Your question</label>
+    <textarea id="question" name="question" class="form-control mb-2" rows="3" maxlength="{{ max_length }}" required placeholder="Your question">{{ question }}</textarea>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-primary" id="ask-button">Ask</button>
+      <span class="chat-loading align-items-center gap-2 text-muted small" role="status" aria-live="polite">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Searching the sources and writing the answer&hellip; this can take up to 30 seconds.
+      </span>
+    </div>
   </form>
 </div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (function () {
+    var form = document.getElementById("chat-form");
+    if (!form) return;
+    form.addEventListener("submit", function () {
+      if (!form.question.value.trim()) return;
+      form.classList.add("is-loading");
+      document.getElementById("ask-button").disabled = true;
+      form.question.readOnly = true;
+    });
+    var history = document.getElementById("chat-history");
+    if (history && history.lastElementChild) history.lastElementChild.scrollIntoView({block: "nearest"});
+  })();
+</script>
 {% endblock %}

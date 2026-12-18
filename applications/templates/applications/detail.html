@@ -1,18 +1,79 @@
 {% extends "base.html" %}
-{% block title %}{{ application.program.name }} - ELIGO{% endblock %}
+{% load applications_extras %}
+{% block title %}{{ application.program.name }} - My application - ELIGO{% endblock %}
 {% block content %}
 <div class="col-lg-8 mx-auto">
-  <h1 class="h3">{{ application.program.name }}</h1>
-  <p class="text-muted">{{ application.get_status_display }}</p>
-  <ul class="list-group">
-    {% for item in items %}
-      <li class="list-group-item">{{ item.name }}
-        <span class="badge text-bg-light">{{ item.get_origin_display }}</span>
-        {% if item.note %}<div class="small text-muted">{{ item.note }}</div>{% endif %}
-      </li>
-    {% empty %}
-      <li class="list-group-item text-muted">No required documents listed for this program yet.</li>
-    {% endfor %}
-  </ul>
+  <a href="{% url 'application_list' %}" class="small">&larr; My applications</a>
+
+  <div class="d-flex justify-content-between align-items-start mt-2 gap-3">
+    <div>
+      <h1 class="h3 mb-1">{{ application.program.name }}</h1>
+      <p class="text-muted mb-0">{{ application.program.institution }} &middot; {{ application.program.scheme.name }}</p>
+    </div>
+    <div class="text-end">
+      {% deadline_badge application %}
+      {% if application.deadline %}<div class="small text-muted mt-1">{{ application.deadline|date:"j F Y" }}</div>{% endif %}
+    </div>
+  </div>
+
+  {% if application.is_closed and application.is_active %}
+    <div class="alert alert-warning mt-3 mb-0">The deadline for this program has passed. Check the official page for the next call.</div>
+  {% endif %}
+
+  <div class="card mt-4">
+    <div class="card-body">
+      <h2 class="h6">Status</h2>
+      <form method="post" action="{% url 'application_status' application.pk %}" class="d-flex gap-2 flex-wrap" aria-label="Application status">
+        {% csrf_token %}
+        {% for value, label in statuses %}
+          <button type="submit" name="status" value="{{ value }}"
+                  class="btn btn-sm {% if application.status == value %}btn-primary{% else %}btn-outline-primary{% endif %}"
+                  {% if application.status == value %}aria-pressed="true"{% endif %}>{{ label }}</button>
+        {% endfor %}
+      </form>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-body">
+      <h2 class="h6">Checklist</h2>
+      {% include "applications/_progress.html" %}
+
+      <ul class="list-group list-group-flush mt-3">
+        {% for item in items %}
+          <li class="list-group-item px-0">
+            <form method="post" action="{% url 'application_toggle_item' application.pk item.pk %}"
+                  hx-post="{% url 'application_toggle_item' application.pk item.pk %}"
+                  hx-trigger="change" hx-target="#progress" hx-swap="outerHTML" class="d-flex align-items-start gap-2">
+              {% csrf_token %}
+              <input class="form-check-input mt-1" type="checkbox" name="done" id="item-{{ item.pk }}" {% if item.is_done %}checked{% endif %}>
+              <label class="form-check-label flex-grow-1" for="item-{{ item.pk }}">
+                {{ item.name }}
+                <span class="badge text-bg-light">{{ item.get_origin_display }}</span>
+                {% if item.note %}<span class="d-block small text-muted">{{ item.note }}</span>{% endif %}
+              </label>
+              <noscript><button class="btn btn-sm btn-outline-secondary">Save</button></noscript>
+            </form>
+          </li>
+        {% empty %}
+          <li class="list-group-item px-0 text-muted">No required documents listed for this program yet. See the official page.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <p class="small text-muted mt-3">
+    Official page: <a href="{{ application.program.source_url }}" target="_blank" rel="noopener">{{ application.program.source_url }}</a>
+    &middot; <a href="{% url 'program_detail' application.program.slug %}">Program details</a>
+    &middot; <a href="{% url 'chat' %}?program={{ application.program.pk }}">Ask the assistant</a>
+  </p>
 </div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Without HTMX (CDN blocked, old browser) a tick still saves: submit the form normally.
+  document.querySelectorAll("form[hx-post] input[type=checkbox]").forEach(function (box) {
+    box.addEventListener("change", function () { if (!window.htmx) box.form.submit(); });
+  });
+</script>
 {% endblock %}

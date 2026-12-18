@@ -1,0 +1,5 @@
+{% if days is None %}<span class="badge text-bg-light border">Deadline unknown</span>
+{% elif days < 0 %}<span class="badge badge-deadline-closed">Closed</span>
+{% elif days == 0 %}<span class="badge badge-deadline-urgent">Deadline today</span>
+{% elif days <= 7 %}<span class="badge badge-deadline-urgent">{{ days }} day{{ days|pluralize }} left</span>
+{% else %}<span class="badge badge-deadline">{{ days }} days left</span>{% endif %}

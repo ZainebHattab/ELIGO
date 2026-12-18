@@ -26,10 +26,6 @@ def answer_question_stub(question: str, program_id: int | None = None) -> Answer
     }
 
 
-def index_source(source_id: int, file_path: str, program_id: int | None = None) -> dict:
-    """Outside the frozen contract. Will return {"chunks": int} (task A9)."""
-    raise NotImplementedError("index_source is planned for Sprint 3 (G5).")
-
 def get_rag_mode() -> str:
     """'stub' (default) or 'live'. Read at call time so tests can change it."""
     mode = os.environ.get("RAG_MODE", "stub").strip().lower()
@@ -46,3 +42,10 @@ def answer_question(question: str, program_id: int | None):
 
         return answer_question_real(question, program_id)
     return answer_question_stub(question, program_id)
+
+
+def index_source(source_id: int, file_path: str, program_id: int | None = None, **kwargs) -> dict:
+    """Outside the frozen contract (task A9, G5). Returns {"chunks": int, "stored": bool}; see indexing.py."""
+    from .indexing import index_source as _index_source
+
+    return _index_source(source_id, file_path, program_id, **kwargs)

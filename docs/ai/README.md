@@ -49,6 +49,16 @@ from ai import evaluate_match
 result = evaluate_match(profile_dict, program_dict)   # profile_dict built from the Profile models
 ```
 
+## index_source (Sprint 3, A9, gate G5)
+Outside the frozen contract, called by the admin "Save and index" button and the "Index selected sources" action:
+```python
+from ai.rag import index_source, remove_source, IndexingError
+index_source(source_id, file_path, program_id=None, title="", url="", scheme_slug="")  # -> {"chunks": int, "stored": bool}
+```
+Same chunking (900/150) and embeddings as `build_index.py`; chunks are stored under `upload-<id>`, and re-indexing replaces them.
+Accepts PDF (with a text layer), TXT and MD; raises `IndexingError` with a message for the admin otherwise.
+In `RAG_MODE=stub` the file is checked and chunked but nothing is embedded or stored (`stored=False`).
+
 ## Run
 ```
 pip install -r requirements.txt

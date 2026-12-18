@@ -10,7 +10,20 @@
   <p class="text-muted">{{ program.institution }} &middot; {{ program.get_country_display }} &middot; {{ program.scheme.name }}</p>
   <div class="alert alert-light border">{{ message }}</div>
   {% if user.is_authenticated %}
-  <p class="small text-muted">Matching will show here whether you are eligible.</p>
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    {% if application %}
+      <a class="btn btn-primary" href="{% url 'application_detail' application.pk %}">Open my application</a>
+      <span class="small text-muted">{{ application.get_status_display }} &middot; {{ application.progress_percent }}% of documents ready</span>
+    {% else %}
+      <form method="post" action="{% url 'application_start' program.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-primary">Start application</button>
+      </form>
+      <span class="small text-muted">You get a checklist of the documents to prepare.</span>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'matches' %}">Am I eligible?</a>
+    <a class="btn btn-outline-secondary" href="{% url 'chat' %}?program={{ program.pk }}">Ask the assistant</a>
+  </div>
   {% else %}
   <div class="alert alert-primary">
     Want to know if you are eligible?

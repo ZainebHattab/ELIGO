@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.db import models
 
-from programs.models import Program
+from programs.models import FundingScheme, Program
 
 
 class KnowledgeSource(models.Model):
@@ -12,12 +12,24 @@ class KnowledgeSource(models.Model):
 
     title = models.CharField(max_length=255)
     file = models.FileField(upload_to="knowledge_sources/")
-    program = models.ForeignKey(Program, null=True, blank=True, on_delete=models.SET_NULL, related_name="knowledge_sources")
+    source_url = models.URLField(blank=True, help_text="Official page or PDF link, shown in the assistant's citations.")
+    scheme = models.ForeignKey(
+        FundingScheme, null=True, blank=True, on_delete=models.SET_NULL, related_name="knowledge_sources",
+        help_text="For a scheme-wide document (all its programs). Ignored when a program is chosen.",
+    )
+    program = models.ForeignKey(
+        Program, null=True, blank=True, on_delete=models.SET_NULL, related_name="knowledge_sources",
+        help_text="For a document about one program only.",
+    )
     uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     uploaded_at = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     chunk_count = models.PositiveIntegerField(default=0)
     error_message = models.TextField(blank=True)
+    indexed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-uploaded_at"]
 
     @property
     def index_id(self) -> str:

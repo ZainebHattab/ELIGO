@@ -1,0 +1,11 @@
+{% with progress=application.progress %}
+<div id="progress" aria-live="polite">
+  <div class="d-flex justify-content-between small mb-1">
+    <span>{{ progress.0 }} of {{ progress.1 }} document{{ progress.1|pluralize }} ready</span>
+    <span class="fw-semibold">{{ application.progress_percent }}%</span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuenow="{{ application.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar{% if application.progress_percent == 100 %} bg-success{% endif %}" style="width: {{ application.progress_percent }}%"></div>
+  </div>
+</div>
+{% endwith %}

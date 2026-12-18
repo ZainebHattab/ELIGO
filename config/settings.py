@@ -126,5 +126,7 @@ MAILERS = {
     },
 }
 
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='ELIGO <no-reply@eligo.local>')
+
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"

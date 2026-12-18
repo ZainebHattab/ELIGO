@@ -1,0 +1,9 @@
+{% extends "admin/change_form.html" %}
+{% block submit_buttons_bottom %}
+  {{ block.super }}
+  <div class="submit-row" style="margin-top:0">
+    <input type="submit" value="Save and index" name="_index" class="default"
+           title="Save, then split, embed and store this document so the assistant can search it.">
+    <p style="margin:0;align-self:center">Accepted: PDF (with a text layer), TXT, MD &middot; max 10 MB.</p>
+  </div>
+{% endblock %}

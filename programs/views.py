@@ -29,8 +29,12 @@ def program_detail(request, slug: str):
     documents = RequiredDocument.objects.filter(scheme=program.scheme).filter(
         Q(program=program) | Q(program__isnull=True)
     )
+    application = None
+    if request.user.is_authenticated:
+        application = request.user.applications.filter(program=program).first()
     return render(request, "programs/program_detail.html", {
         "program": program,
+        "application": application,
         "message": cycle_message(program),
         "documents": documents,
     })

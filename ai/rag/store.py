@@ -109,3 +109,8 @@ def search(
          "date_checked": str(r[4]) if r[4] else None, "content": r[5], "score": float(r[6])}
         for r in rows
     ]
+
+
+def delete_source(conn: psycopg.Connection, source_id: str) -> None:
+    """Remove every chunk of one source (an upload deleted in the admin)."""
+    conn.execute("DELETE FROM rag_chunk WHERE source_id = %s", (source_id,))

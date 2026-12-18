@@ -484,3 +484,20 @@ footer {
 .source-line a:hover {
   text-decoration: underline;
 }
+
+/* ---------- Applications (Sprint 3) ---------- */
+.badge-deadline { background-color: var(--eligo-primary-50); color: var(--eligo-primary); }
+.badge-deadline-urgent { background-color: var(--eligo-partial-bg); color: var(--eligo-partial); }
+.badge-deadline-closed { background-color: var(--eligo-closed-bg); color: var(--eligo-closed); }
+.badge-app-preparing { background-color: var(--eligo-primary-50); color: var(--eligo-primary); }
+.badge-app-submitted { background-color: var(--eligo-eligible-bg); color: var(--eligo-eligible); }
+.badge-app-result_received { background-color: var(--eligo-not-bg); color: var(--eligo-text); }
+.application-row { transition: box-shadow .15s ease; }
+.application-row:hover { box-shadow: var(--eligo-card-shadow-hover); }
+.progress-bar { background-color: var(--eligo-primary); }
+.progress-bar.bg-success { background-color: var(--eligo-eligible) !important; }
+
+/* ---------- Assistant (Sprint 3) ---------- */
+.chat-loading { display: none; }
+.chat-form.is-loading .chat-loading { display: inline-flex; }
+.chat-citation-snippet { font-style: italic; }

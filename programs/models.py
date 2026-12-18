@@ -96,6 +96,21 @@ class Program(models.Model):
     def status(self) -> str:
         return self.cycle_status()
 
+    def next_deadline(self, today: date | None = None) -> date | None:
+        """The deadline a student must meet, or None if unknown.
+
+        Same rule as cycle_status(): with rounds, the next round still ahead (the last one once all
+        have passed); otherwise the earliest of the funding and host deadlines, since missing either
+        one closes the application.
+        """
+        today = today or date.today()
+        if self.deadline_rounds:
+            rounds = sorted(date.fromisoformat(d) for d in self.deadline_rounds)
+            ahead = [r for r in rounds if r >= today]
+            return ahead[0] if ahead else rounds[-1]
+        dates = [d for d in (self.deadline, self.host_deadline) if d]
+        return min(dates) if dates else None
+
 
 class EligibilityCriterion(models.Model):
     code = models.CharField(max_length=40, help_text="Criterion id from the CSV, e.g. E-P05.")
