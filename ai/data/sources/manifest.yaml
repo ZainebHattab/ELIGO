@@ -43,6 +43,7 @@
   scheme_slug: stipendium_hungaricum
   cycle: sh_2027_28
   program_slugs: [prg-s07]
+  note: "page 22 starts with an ELIGO scope note: items 3 and 4 belong to the Students at Risk subprogramme (Ukrainian citizens only)"
 
 - id: saarland_dsai_page
   title: "Saarland University - M.Sc. Data Science and Artificial Intelligence"

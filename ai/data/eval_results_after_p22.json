@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q4",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Selon le programme, la règle générale du dispositif (page 14) indique que tous les étudiants en doctorat doivent avoir un superviseur dans leur université d'accueil choisie. Cependant, page 9, le dispositif précise que seuls certains programmes de doctorat demandent d'avoir un superviseur et d'attacher une déclaration d'acceptation, si cela est requis par la formation. Puisque ces conditions diffèrent, la page 14 exige un superviseur tandis que la page 9 indique que c'est parfois requis, nous vous recommandons d'appliquer la lecture la plus stricte (page 14) en contactant l'établissement d'accueil en amont. Pour les citoyens ukrainiens relevant du sous-programme pour les étudiants à risque, la page 22 indique que la déclaration du superviseur ne doit pas être soumise.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q4",
+    "run": 2,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Selon le programme (la source du financement), la page 14 indique que tous les étudiants doivent avoir un superviseur dans l'université d'accueil sélectionnée, tandis que la page 9 précise que certaines écoles doctorales demandent d'avoir un superviseur et d'attacher une déclaration d'acceptation si cela est requis. Puisque ces conditions diffèrent, la lecture la plus stricte (page 14) s'applique, exigeant d'avoir un superviseur,. De plus, pour les candidats ukrainiens relevant du sous-programme Students at Risk, la déclaration du superviseur ne doit pas être soumise selon la page 22.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q4",
+    "run": 3,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "D'après le programme, les candidats au doctorat doivent contacter à l'avance leur établissement d'accueil et leur école doctorale pour discuter des sujets et des superviseurs, et disposer d'un superviseur dans leur université d'accueil. Cependant, concernant le dispositif de financement (la règle générale), page 14 indique qu'il faut un superviseur pour tous les étudiants en doctorat, tandis que la page 9 précise que certains programmes demandent d'avoir un superviseur et d'attacher une attestation d'acceptation si cela est requis ; nous vous recommandons d'appliquer la règle la plus stricte (en avoir un). De plus, pour les candidats ukrainiens relevant du sous-programme Students at Risk, la page 22 indique que la déclaration du superviseur ne doit pas être soumise.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "According to the funding scheme documents, the statement of the supervisor must be uploaded by 15 March 2027 if it is required by the doctoral school. However, if applicants cannot upload the statement of the supervisor by the basic deadline of 15 January 2027, they are required to upload a declaration by that date stating that they will upload the supervisor's statement by 15 March 2027. Additionally, please note that for the Students at Risk Subprogramme, which applies only to Ukrainian citizens, the statement of the supervisor does not need to be submitted at all.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 2,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "According to the funding scheme (page 13), the statement of the supervisor must be uploaded until 15 March 2027 if it is required by the proposed doctoral school. However, if applicants cannot upload it by the general basic application deadline of 15 January 2027 at 2 p.m., the scheme (page 12) states they must instead upload a declaration by that date declaring that they will upload the statement by 15 March 2027. Additionally, please note that for applicants applying through the Students at Risk Subprogramme (Ukrainian citizens), page 22 specifies that the statement of the supervisor does not need to be submitted at all.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 3,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "As a general rule, according to the funding scheme in source, the Statement of the Supervisor must be uploaded until 15 March 2027 (if required by the proposed Doctoral School). However, if applicants cannot upload the statement of the supervisor until 15 January 2027, they are required to upload a declaration to the relevant task directly by 15 January 2027, 2 p.m., declaring that they will upload the statement by 15 March 2027. As an exception, applicants under the Students at Risk Subprogramme do not need to submit the statement of the supervisor at all.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  }
+]
