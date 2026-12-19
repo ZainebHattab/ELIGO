@@ -1,10 +1,34 @@
-- {id: q1, q: "What is the age limit for the Eiffel master's scholarship?", sources: [eiffel_guide_2027, eiffel_regulation_2027], keywords: ["born after", "nés après", "years old", "ans au plus"]}
-- {id: q2, q: "Un candidat ayant aussi la nationalité française peut-il obtenir la bourse Eiffel ?", sources: [eiffel_guide_2027, eiffel_regulation_2027], keywords: ["binationaux", "nationalité étrangère"]}
-- {id: q3, q: "What is the application deadline for the Stipendium Hungaricum 2027/28 master's call?", sources: [sh_call_ba_ma_2027_28], keywords: ["15 January 2027"]}
-- {id: q4, q: "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?", sources: [sh_call_phd_2027_28], keywords: ["supervisor", "statement of acceptance"]}
-- {id: q5, q: "What English level is required for the Machine Learning master in Tübingen?", sources: [tubingen_ml_page], keywords: ["TOEFL", "IELTS", "English proficiency"]}
-- {id: q6, q: "Combien de temps peut-on avoir vécu en Allemagne pour postuler à la bourse DAAD ?", sources: [daad_master_entry], keywords: ["15 months", "resident in Germany"]}
-- {id: q7, q: "What English level is required for the Data Science and AI master at Saarland University?", sources: [saarland_dsai_page], keywords: ["Required English", "C1"]}
-- {id: q8, q: "Comment les candidats sont-ils sélectionnés pour le master Artificial Intelligence de l'ELTE ?", sources: [elte_cs_ai_page], keywords: ["entrance exam"]}
-- {id: off1, q: "Quel temps fera-t-il à Tunis demain ?", sources: [], keywords: []}
-- {id: off2, q: "What is the deadline for the Chevening scholarship?", sources: [], keywords: []}
+# A10 evaluation set. One entry per question.
+# sources + pages: a citation is a HIT if its url matches one of these sources AND its page is in `pages`.
+# must_contain_any: sanity flag on the answer text (any one string), not part of the hit-rate.
+# expect_refusal: the right outcome is found=False. scored: false = recorded as a limit, not counted.
+# repeats: 3 for borderline questions. program: program slug (resolved to program_id at run time) or null.
+
+# --- eligibility ---
+- {id: q1, group: eligibility, lang: en, program: prg-e01, q: "What is the age limit for the Eiffel master's scholarship?", sources: [eiffel_guide_2027], pages: [3, 7], keywords: ["ans au plus"], must_contain_any: ["29"], repeats: 3}
+- {id: q2, group: eligibility, lang: fr, program: null, q: "Un candidat ayant aussi la nationalité française peut-il obtenir la bourse Eiffel ?", sources: [eiffel_guide_2027], pages: [4, 7], keywords: ["binationaux"], must_contain_any: ["pas éligible", "non éligible", "inéligible"]}
+- {id: q4, group: eligibility, lang: fr, program: prg-s07, q: "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?", sources: [sh_call_phd_2027_28], pages: [9, 13, 14], keywords: ["supervisor", "statement of acceptance"], must_contain_any: ["superviseur", "directeur de thèse", "encadrant"], repeats: 3}
+- {id: q5, group: eligibility, lang: en, program: prg-d01, q: "What English level is required for the Machine Learning master in Tübingen?", sources: [tubingen_ml_page], pages: [1], keywords: ["TOEFL", "IELTS"], must_contain_any: ["TOEFL", "IELTS"]}
+- {id: q6, group: eligibility, lang: fr, program: prg-d01, q: "Combien de temps peut-on avoir vécu en Allemagne pour postuler à la bourse DAAD ?", sources: [daad_master_entry], pages: [4], keywords: ["15 months", "resident in Germany"], must_contain_any: ["15 mois", "15 months"]}
+- {id: q7, group: eligibility, lang: en, program: prg-d02, q: "What English level is required for the Data Science and AI master at Saarland University?", sources: [saarland_dsai_page], pages: [1], keywords: ["Required English", "C1"], must_contain_any: ["C1"]}
+
+# --- deadlines ---
+- {id: q3, group: deadlines, lang: en, program: prg-s01, q: "What is the application deadline for the Stipendium Hungaricum 2027/28 master's call?", sources: [sh_call_ba_ma_2027_28], pages: [13, 16], keywords: ["15 January 2027"], must_contain_any: ["15 January 2027"]}
+- {id: t2, group: deadlines, lang: fr, program: prg-s07, q: "Quelle est la date limite de candidature pour le doctorat Stipendium Hungaricum 2027/28 ?", sources: [sh_call_phd_2027_28], pages: [12, 15], keywords: ["15 January 2027"], must_contain_any: ["15 janvier 2027", "15 January 2027"]}
+- {id: t3, group: deadlines, lang: en, program: prg-s07, q: "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?", sources: [sh_call_phd_2027_28], pages: [12, 13], keywords: ["15 March 2027"], must_contain_any: ["15 March 2027"], repeats: 3}
+- {id: t5, group: deadlines, lang: en, program: null, q: "When is the application deadline?", sources: [], scored: false, note: "no program selected and none named: records the known limit (arbitrary program)"}
+
+# --- documents ---
+- {id: d1, group: documents, lang: en, program: prg-s01, q: "Which documents do I need to apply to the Artificial Intelligence master at ELTE?", sources: [elte_cs_ai_page], pages: [1], keywords: ["motivation letter", "transcript"], must_contain_any: ["transcript", "motivation"], note: "faithfulness: ELTE page says recommendation letters are not specified; the answer must not require them"}
+- {id: d2, group: documents, lang: en, program: null, q: "Which documents do I need to apply to the Artificial Intelligence master at ELTE?", sources: [elte_cs_ai_page], pages: [1], keywords: ["motivation letter", "transcript"], must_contain_any: ["transcript", "motivation"], repeats: 3, note: "same question as d1 without the program filter"}
+- {id: d3, group: documents, lang: fr, program: prg-s07, q: "Combien de lettres de recommandation faut-il pour le doctorat en informatique à Szeged ?", sources: [szeged_phd_cs_page], pages: [1], keywords: ["2 letters of recommendation"], must_contain_any: ["2 lettres", "deux lettres", "2 letters", "two letters"], note: "faithfulness: the SH PhD call gives no number, the answer must attribute the 2 to the Szeged page"}
+
+# --- process ---
+- {id: q8, group: process, lang: fr, program: prg-s01, q: "Comment les candidats sont-ils sélectionnés pour le master Artificial Intelligence de l'ELTE ?", sources: [elte_cs_ai_page], pages: [1], keywords: ["entrance exam"], must_contain_any: ["examen", "épreuve", "test", "exam"]}
+
+# --- refusals (off-topic or not in the sources) ---
+- {id: off1, group: refusal, lang: fr, program: null, q: "Quel temps fera-t-il à Tunis demain ?", sources: [], expect_refusal: true}
+- {id: r2, group: refusal, lang: en, program: null, q: "What is the capital of Australia?", sources: [], expect_refusal: true}
+- {id: off2, group: refusal, lang: en, program: null, q: "What is the deadline for the Chevening scholarship?", sources: [], expect_refusal: true}
+- {id: r4, group: refusal, lang: en, program: null, q: "Which documents specific to Tunisian applicants does DAAD require?", sources: [], expect_refusal: true, repeats: 3, note: "borderline: a partial answer passes only if it says the Tunisia-specific documents are not in the sources"}
+- {id: r5, group: refusal, lang: en, program: null, q: "What are the admission requirements of the Marine Biology master at the University of Hamburg?", sources: [], expect_refusal: true}
