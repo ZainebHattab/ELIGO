@@ -112,9 +112,9 @@ def test_prompt_forbids_hardening_conditions_and_adding_details():
 
 def test_prompt_asks_to_flag_differing_pages():
     prompt = build_prompt("q", [make_hit()])
-    assert "different or incompatible conditions" in prompt
-    assert "name the pages" in prompt
-    assert "the stricter reading" in prompt
+    assert "different values for the SAME fact" in prompt
+    assert "name each page" in prompt
+    assert "the stricter one" in prompt
 
 def test_prompt_never_asks_the_model_to_say_the_source_states():
     prompt = build_prompt("q", [make_hit()])
