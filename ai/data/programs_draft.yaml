@@ -109,15 +109,15 @@ programs:
     language_of_instruction: en
     application_route: via_sending_partner   # Tunisia nomination by sending partner
     cohort: "Sep 2027"
-    deadline: 2027-01-15                # ESTIMATED from the 2026/27 round (15 Jan, 14:00 CET); 2027/28 call not published
+    deadline: 2027-01-15                # CONFIRMED by the 2027/28 call: 15 Jan 2027, 14:00 CET (BA/MA call p13, p16)
     host_deadline: null
-    opening_date: 2026-11-15            # ESTIMATED: call opens mid-November (15 Nov in 2020-2024 news archive)
+    opening_date: null                  # not stated in the 2027/28 call (checked 2026-12-15); the old 15 Nov value was an unsourced estimate
     deadline_rounds: []
     next_expected_deadline: null
-    deadline_basis: estimated           # change 43: wording "expected around ..., check the official page"
+    deadline_basis: confirmed           # published in the call, checked 2026-12-15
     start_date: 2027-09-01          
     source_url: "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization"
-    date_checked: 2026-11-09
+    date_checked: 2026-12-15
     declarations:
       - "Nomination by the Tunisian sending partner (the sending partner deadline may be earlier)"
       - "Host language level and any entrance exam to confirm"
@@ -144,15 +144,15 @@ programs:
     language_of_instruction: en
     application_route: via_sending_partner   # same SH route (Process_Dates); TO CONFIRM for PhD
     cohort: "Sep 2027"
-    deadline: 2027-01-15                # ESTIMATED, as S01
+    deadline: 2027-01-15                # CONFIRMED by the 2027/28 PhD call: 15 Jan 2027, 14:00 CET (PhD call p15)
     host_deadline: null                 # university lists start September and February, no date
-    opening_date: 2026-11-15            # ESTIMATED
+    opening_date: null                  # not stated in the 2027/28 call (checked 2026-12-15); the old 15 Nov value was an unsourced estimate
     deadline_rounds: []
     next_expected_deadline: null
-    deadline_basis: estimated
+    deadline_basis: confirmed           # published in the call, checked 2026-12-15
     start_date: 2027-09-01   # CONVENTION (decision Nov 12), not a source fact: sources only say "Sep 2027". First day of the intake month, same as Eiffel (change 44)
     source_url: "https://apply.stipendiumhungaricum.hu/courses/course/1740"
-    date_checked: 2026-11-09
+    date_checked: 2026-12-15
     declarations:
       - "Supervisor, research plan and master degree required (SH PhD rules)"
     required_documents:
