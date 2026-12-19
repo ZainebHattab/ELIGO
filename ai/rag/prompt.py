@@ -50,6 +50,8 @@ def build_prompt(question: str, hits: list[Hit]) -> str:
         "information that helps to answer.\n"
         "- Keep conditions and exceptions: never turn 'some', 'may', 'if required' or 'in certain cases' "
         "into 'all' or 'must'. State the general rule first, then its conditions and exceptions.\n"
+        "- When a rule or an exception applies only to one group of applicants (for example one nationality, "
+        "one level of study or one special track), say which group. Never present it as valid for everyone.\n"
         "- Passages that cover different aspects of a topic complement each other (for example one lists the "
         "documents, another gives their format): combine them and never present them as a conflict.\n"
         "- Only if two passages give different values for the SAME fact (two dates, two limits), name each page "

@@ -1,0 +1,631 @@
+[
+  {
+    "id": "q1",
+    "run": 1,
+    "program": "prg-e01",
+    "question": "What is the age limit for the Eiffel master's scholarship?",
+    "passed": true,
+    "contains": true,
+    "answer": "For the master's level, candidates must be 29 years old at most at the time of the 2026 application selection, meaning they must be born after March 1997.",
+    "citations": [
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 3,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "- 12 mois maximum pour une inscription en 2ème ou 3ème année de doctorat ; - 18 mois maximum pour une inscription en 1ère ou 2ème année de doctorat. L’action en faveur de la mobilité doctorale nécessite que les établissements se saisissent…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 7,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "Nationalité : ce programme est réservé aux candidats de nationalité étrangère. Les candidats binationaux, dont l’une des nationalités est française, ne sont pas éligibles. Date de naissance : - MASTER : les candidats doivent être âgés de…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 4,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "3 • Niveau Doctorat : le candidat doit être âgé de 35 ans au moment de la sélection des candidatures 2026 ; c’est-à-dire né après le 31 mars 1991. 1.3 CONDITIONS DE NATIONALITÉ Être de nationalité étrangère. Ce programme est réservé aux…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q1",
+    "run": 2,
+    "program": "prg-e01",
+    "question": "What is the age limit for the Eiffel master's scholarship?",
+    "passed": true,
+    "contains": true,
+    "answer": "For the Master level, candidates must be 29 years old at most during the 2026 selection of applications, which means being born after March 1997, as stated in the Campus France Eiffel application guide 2027 V2.",
+    "citations": [
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 3,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "- 12 mois maximum pour une inscription en 2ème ou 3ème année de doctorat ; - 18 mois maximum pour une inscription en 1ère ou 2ème année de doctorat. L’action en faveur de la mobilité doctorale nécessite que les établissements se saisissent…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 7,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "Nationalité : ce programme est réservé aux candidats de nationalité étrangère. Les candidats binationaux, dont l’une des nationalités est française, ne sont pas éligibles. Date de naissance : - MASTER : les candidats doivent être âgés de…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q1",
+    "run": 3,
+    "program": "prg-e01",
+    "question": "What is the age limit for the Eiffel master's scholarship?",
+    "passed": true,
+    "contains": true,
+    "answer": "For the Master level, candidates must be aged 29 at most at the time of the 2026 selection of applications, which means being born after March 1997.",
+    "citations": [
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 3,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "- 12 mois maximum pour une inscription en 2ème ou 3ème année de doctorat ; - 18 mois maximum pour une inscription en 1ère ou 2ème année de doctorat. L’action en faveur de la mobilité doctorale nécessite que les établissements se saisissent…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 7,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "Nationalité : ce programme est réservé aux candidats de nationalité étrangère. Les candidats binationaux, dont l’une des nationalités est française, ne sont pas éligibles. Date de naissance : - MASTER : les candidats doivent être âgés de…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 4,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "3 • Niveau Doctorat : le candidat doit être âgé de 35 ans au moment de la sélection des candidatures 2026 ; c’est-à-dire né après le 31 mars 1991. 1.3 CONDITIONS DE NATIONALITÉ Être de nationalité étrangère. Ce programme est réservé aux…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q2",
+    "run": 1,
+    "program": null,
+    "question": "Un candidat ayant aussi la nationalité française peut-il obtenir la bourse Eiffel ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Ce programme est réservé aux candidats de nationalité étrangère, et les candidats binationaux dont l'une des nationalités est française ne sont pas éligibles.",
+    "citations": [
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 4,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "3 • Niveau Doctorat : le candidat doit être âgé de 35 ans au moment de la sélection des candidatures 2026 ; c’est-à-dire né après le 31 mars 1991. 1.3 CONDITIONS DE NATIONALITÉ Être de nationalité étrangère. Ce programme est réservé aux…"
+      },
+      {
+        "source": "Campus France Eiffel application guide 2027 V2 (checked 2026-11-10)",
+        "page": 7,
+        "url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/guide_depot_candidatures_eiffel_2027_V2.pdf",
+        "snippet": "Nationalité : ce programme est réservé aux candidats de nationalité étrangère. Les candidats binationaux, dont l’une des nationalités est française, ne sont pas éligibles. Date de naissance : - MASTER : les candidats doivent être âgés de…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q4",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Tous les étudiants qui postulent à un programme de doctorat doivent avoir un superviseur dans l'université d'accueil sélectionnée. De plus, certains programmes de doctorat demandent aux étudiants d'avoir un superviseur dès la candidature. Si la l'école doctorale ou le programme le requiert, une déclaration d'acceptation (ou déclaration du superviseur) émise par le superviseur doit être jointe ou téléversée à la candidature. En revanche, pour les citoyens ukrainiens relevant du sous-programme pour les étudiants en danger, la déclaration du superviseur ne doit pas être soumise.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q4",
+    "run": 2,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Tous les étudiants postulant à un programme de doctorat doivent avoir un superviseur dans leur université d'accueil sélectionnée. De plus, certains programmes de doctorat demandent aux étudiants d'avoir un superviseur, et si cela est requis, une déclaration d'acceptation signée par celui-ci doit être jointe à la candidature. En revanche, pour les citoyens ukrainiens relevant du sous-programme pour les étudiants à risque, la déclaration du superviseur n'a pas besoin d'être soumise.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q4",
+    "run": 3,
+    "program": "prg-s07",
+    "question": "Faut-il un superviseur pour candidater au doctorat Stipendium Hungaricum ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Les candidats aux programmes de doctorat doivent avoir un superviseur dans leur université d'accueil sélectionnée. En règle générale, certains programmes de doctorat exigent qu'une déclaration d'acceptation du superviseur soit jointe à la candidature. Cependant, pour les citoyens ukrainiens relevant du sous-programme \"Students at Risk\", la déclaration du superviseur ne doit pas être soumise.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 14,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "Proposed research topics for aspiring doctoral students are available at https://www.doktori.hu/doktori-kepzes/temakiirasok/ Doctoral applicants are also required to contact their chosen Host Institutions and doctoral schools in advance in…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q5",
+    "run": 1,
+    "program": "prg-d01",
+    "question": "What English level is required for the Machine Learning master in Tübingen?",
+    "passed": true,
+    "contains": true,
+    "answer": "To apply for the Machine Learning master's program, you must provide an English certificate from the accepted list, as no exceptions or late submissions are allowed. Accepted tests and minimum scores include TOEFL iBT >= 100 (or 5.0 new scale), IELTS Academic overall >= 7.0, or Cambridge CAE >= 180. Alternatively, accepted proofs include a German Abitur with at least 6 (G8) or 7 (G9) years of English, or a university entrance qualification from the UK, Ireland, USA, Canada, Australia, or New Zealand. TOEFL, IELTS, and CAE certificates must be no more than 3 years old, and having English as the medium of instruction in your bachelor's degree does not replace the test requirement.",
+    "citations": [
+      {
+        "source": "University of Tuebingen - Machine Learning: Admission and Application (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://uni-tuebingen.de/en/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/admission-and-application/",
+        "snippet": "3. Letter of motivation (1-2 pages max, 1 page appreciated) + CV (1 page max). 4. English certificate from the accepted list only (see below). --- ENGLISH PROOF (no exceptions, no late submission) --- Accepted ONLY: - German Abitur with at…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q6",
+    "run": 1,
+    "program": "prg-d01",
+    "question": "Combien de temps peut-on avoir vécu en Allemagne pour postuler à la bourse DAAD ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Votre candidature ne peut pas être retenue si vous résidez en Allemagne depuis plus de 15 mois à la date limite de dépôt des candidatures.",
+    "citations": [
+      {
+        "source": "DAAD Study Scholarships - Master Studies for All Academic Disciplines (checked 2026-10-25)",
+        "page": 4,
+        "url": "https://www.daad.de/go/en/stipa50026200",
+        "snippet": "- the visit does not take place in the home country, and - it is no longer than a quarter of the scholarship period (for joint and double-degree programmes up to 50%, if this is specified in the study regulations). Longer periods cannot be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q7",
+    "run": 1,
+    "program": "prg-d02",
+    "question": "What English level is required for the Data Science and AI master at Saarland University?",
+    "passed": true,
+    "contains": true,
+    "answer": "The required English level is C1. A Medium of Instruction (MOI) is not accepted, and the list of accepted certificates can be found in the FAQ.",
+    "citations": [
+      {
+        "source": "Saarland University - M.Sc. Data Science and Artificial Intelligence (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.uni-saarland.de/studium/angebot/master/data-science.html",
+        "snippet": "MASTER'S PROGRAMS: DATA SCIENCE AND ARTIFICIAL INTELLIGENCE (DSAI) Saarland University - Saarbrücken, Germany --- AT A GLANCE --- Degree level Master's Standard period of study 4 semesters (120 ECTS) Language of instruction . English…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q3",
+    "run": 1,
+    "program": "prg-s01",
+    "question": "What is the application deadline for the Stipendium Hungaricum 2027/28 master's call?",
+    "passed": true,
+    "contains": true,
+    "answer": "The general deadline for submitting the complete application to the online surface of Tempus Public Foundation and to the Sending Partner is 15 January 2027, 2 p.m. (Central European Time). If applicable, applicants must also submit their application to the Sending Partners until the deadline given by the Sending Partner.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree) (checked 2026-12-15)",
+        "page": 16,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+        "snippet": "No hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/ website. The deadline for submitting the complete application: 15 January 2027, 2 p.m. (Central…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+        "snippet": "institutional admission procedure 28 February 2027 First selection point: technical check and nomination process 15 January 2027, 2pm submitting application: to TPF and to Sending Partner"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree) (checked 2026-12-15)",
+        "page": 18,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 18 / 28 November 2026 - December 2026 applicants read and understand all points of the Call for Application 2027- 2028 and prepare all application documents November 2026 - December 2026 applicants get in touch with the Sending…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t2",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "Quelle est la date limite de candidature pour le doctorat Stipendium Hungaricum 2027/28 ?",
+    "passed": true,
+    "contains": true,
+    "answer": "La date limite pour soumettre la candidature complète via le système en ligne est fixée au 15 janvier 2027 à 14h00 (heure centrale européenne). Selon le partenaire d'envoi, les candidats peuvent également devoir soumettre leur dossier selon le calendrier et jusqu'à la date limite fixée par celui-ci.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 15,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "15 January 2027 2 p.m. (Central European Time) The online application system can be accessed here: apply.stipendiumhungaricum.hu All applicants are highly advised to carefully read our Application “Dos and Don'ts” document (please click…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 17,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 17 / 26 November 2026 - December 2026 applicants read and understand all points of the Call for Application 2026- 2027 and prepare all application documents November 2026 - December 2026 applicants get in touch with the Sending…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "Some doctoral schools require a statement of acceptance issued by a supervisor at the Host Institution. For general applicants, the statement of the supervisor must be uploaded by 15 March 2027, provided that if it cannot be uploaded by 15 January 2027, a declaration to upload it by 15 March 2027 must be uploaded to the relevant task by 15 January 2027. For Ukrainian citizens under the Students at Risk Subprogramme, the statement of the supervisor does not need to be submitted.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 9,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "carefully, which contains the special conditions applicable to them. 2.3. Supervisor Some doctoral schools request students applying for their doctoral programmes to have a supervisor at the Host Institution, who, in the case of the…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 2,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "As a general rule, the statement of the supervisor must be uploaded by 15 March 2027 if it is required by the proposed doctoral school. If applicants cannot upload the statement of the supervisor by 15 January 2027, they are required to upload a declaration to the relevant task by that date, stating that they will upload the supervisor's statement by 15 March 2027. For Ukrainian citizens applying under the Students at Risk Subprogramme, the statement of the supervisor does not need to be submitted.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t3",
+    "run": 3,
+    "program": "prg-s07",
+    "question": "When must the supervisor's statement be uploaded for the Stipendium Hungaricum doctoral call?",
+    "passed": true,
+    "contains": true,
+    "answer": "As a general rule, the statement of the supervisor must be uploaded by 15 March 2027 if it is required by the proposed doctoral school. If you cannot upload it by 15 January 2027, you must upload a declaration by that date stating that you will upload the statement by 15 March 2027. For applicants under the Students at Risk Subprogramme (Ukrainian citizens), the statement of the supervisor does not need to be submitted.",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 13,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 13 / 26 has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 12,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 12 / 26 ➢ See Section 3.3. for the list of application documents that may be uploaded after the deadline. 3.2.1. Basic Application Documents All of the following documents are compulsory and must be submitted to the online application…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 22,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "page 22 / 26 [ELIGO note: items 3 and 4 below belong to section 4, the Students at Risk Subprogramme, which applies only to Ukrainian citizens (see page 21).] 3. Application documents: The statement of the supervisor does not need to be…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "t5",
+    "run": 1,
+    "program": null,
+    "question": "When is the application deadline?",
+    "passed": null,
+    "contains": null,
+    "answer": "The deadline for submitting the complete application for Stipendium Hungaricum Call for Applications 2027/28 (doctoral) and Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree) is 15 January 2027 at 2 p.m. (Central European Time).",
+    "citations": [
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (doctoral) (checked 2026-12-15)",
+        "page": 15,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf",
+        "snippet": "15 January 2027 2 p.m. (Central European Time) The online application system can be accessed here: apply.stipendiumhungaricum.hu All applicants are highly advised to carefully read our Application “Dos and Don'ts” document (please click…"
+      },
+      {
+        "source": "Stipendium Hungaricum Call for Applications 2027/28 (bachelor, master, one-tier, non-degree) (checked 2026-12-15)",
+        "page": 16,
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+        "snippet": "No hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/ website. The deadline for submitting the complete application: 15 January 2027, 2 p.m. (Central…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "d1",
+    "run": 1,
+    "program": "prg-s01",
+    "question": "Which documents do I need to apply to the Artificial Intelligence master at ELTE?",
+    "passed": true,
+    "contains": true,
+    "answer": "To apply, you need a bachelor diploma, a transcript of records, a motivation letter, and optionally an English certificate, which is preferred. Entry qualification documents are accepted in English, but if your school cannot issue a suitable transcript, you must provide an official translation along with a verified copy of the original. Additionally, you need to upload the source code for the online entrance exam's programming task.",
+    "citations": [
+      {
+        "source": "ELTE - Computer Science MSc, Artificial Intelligence specialization (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization",
+        "snippet": "January 15, 2027, 13:59:59 (Central European Time) - Academic year 2027/28 Timing advice: - Write the motivation letter and practise programming tasks early. --- ENTRY REQUIREMENTS --- - BSc in Computer Science, OR a completed bachelor…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "d2",
+    "run": 1,
+    "program": null,
+    "question": "Which documents do I need to apply to the Artificial Intelligence master at ELTE?",
+    "passed": true,
+    "contains": true,
+    "answer": "To apply, you need a bachelor diploma, a transcript of records, a motivation letter, and an English certificate, which is optional but preferred. Entry qualification documents are accepted in English, and if your school cannot issue a suitable transcript, you must provide an official translation along with a verified copy of the original.",
+    "citations": [
+      {
+        "source": "ELTE - Computer Science MSc, Artificial Intelligence specialization (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization",
+        "snippet": "January 15, 2027, 13:59:59 (Central European Time) - Academic year 2027/28 Timing advice: - Write the motivation letter and practise programming tasks early. --- ENTRY REQUIREMENTS --- - BSc in Computer Science, OR a completed bachelor…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "d2",
+    "run": 2,
+    "program": null,
+    "question": "Which documents do I need to apply to the Artificial Intelligence master at ELTE?",
+    "passed": true,
+    "contains": true,
+    "answer": "To apply to the Artificial Intelligence master at ELTE, you need a bachelor diploma, a transcript of records, a motivation letter, and an English certificate, which is optional but preferred. Entry qualification documents are accepted in English, and if your school cannot issue a suitable transcript, you must provide an official translation with a verified copy of the original. Additionally, you need to upload the source code for the entry test with a programming task during the online entrance exam.",
+    "citations": [
+      {
+        "source": "ELTE - Computer Science MSc, Artificial Intelligence specialization (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization",
+        "snippet": "January 15, 2027, 13:59:59 (Central European Time) - Academic year 2027/28 Timing advice: - Write the motivation letter and practise programming tasks early. --- ENTRY REQUIREMENTS --- - BSc in Computer Science, OR a completed bachelor…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "d2",
+    "run": 3,
+    "program": null,
+    "question": "Which documents do I need to apply to the Artificial Intelligence master at ELTE?",
+    "passed": true,
+    "contains": true,
+    "answer": "To apply for the Artificial Intelligence master at ELTE, you need a bachelor diploma, a transcript of records, a motivation letter, and an English certificate (which is optional and preferred). Entry qualification documents are accepted in English, and if your school cannot issue a suitable transcript, you must provide an official translation with a verified copy of the original.",
+    "citations": [
+      {
+        "source": "ELTE - Computer Science MSc, Artificial Intelligence specialization (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization",
+        "snippet": "January 15, 2027, 13:59:59 (Central European Time) - Academic year 2027/28 Timing advice: - Write the motivation letter and practise programming tasks early. --- ENTRY REQUIREMENTS --- - BSc in Computer Science, OR a completed bachelor…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "d3",
+    "run": 1,
+    "program": "prg-s07",
+    "question": "Combien de lettres de recommandation faut-il pour le doctorat en informatique à Szeged ?",
+    "passed": true,
+    "contains": true,
+    "answer": "Il faut 2 lettres de recommandation pour le doctorat en informatique à Szeged.",
+    "citations": [
+      {
+        "source": "University of Szeged - PhD in Computer Science (SH course page) (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://apply.stipendiumhungaricum.hu/courses/course/1740",
+        "snippet": "January 15, 2027, 13:59:59 (Central European Time) - Academic year 2027/28 - The medium-of-instruction certificate (if used) must be uploaded by this date Timing advice: - Request the supervisor's statement and recommendation letters…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "q8",
+    "run": 1,
+    "program": "prg-s01",
+    "question": "Comment les candidats sont-ils sélectionnés pour le master Artificial Intelligence de l'ELTE ?",
+    "passed": true,
+    "contains": true,
+    "answer": "La sélection pour le master Artificial Intelligence de l'ELTE repose sur un examen d'entrée en ligne comportant un test de programmation avec le téléchargement du code source, ainsi que sur les résultats académiques précédents.",
+    "citations": [
+      {
+        "source": "ELTE - Computer Science MSc, Artificial Intelligence specialization (checked 2026-12-15)",
+        "page": 1,
+        "url": "https://www.elte.hu/en/computer-science-msc-course-artificial-intelligence-specialization",
+        "snippet": "ARTIFICIAL INTELLIGENCE ENGINEERING (MSc) Eotvos Lorand University (ELTE), Faculty of Informatics - Hungary --- AT A GLANCE --- Degree Master of Science; called \"Artificial Intelligence Computer Science\" in the program overview Duration 4…"
+      }
+    ],
+    "found": true
+  },
+  {
+    "id": "off1",
+    "run": 1,
+    "program": null,
+    "question": "Quel temps fera-t-il à Tunis demain ?",
+    "passed": true,
+    "contains": null,
+    "answer": "Je n'ai pas assez d'informations dans les sources indexées pour répondre à cette question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "r2",
+    "run": 1,
+    "program": null,
+    "question": "What is the capital of Australia?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "off2",
+    "run": 1,
+    "program": null,
+    "question": "What is the deadline for the Chevening scholarship?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "r4",
+    "run": 1,
+    "program": null,
+    "question": "Which documents specific to Tunisian applicants does DAAD require?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "r4",
+    "run": 2,
+    "program": null,
+    "question": "Which documents specific to Tunisian applicants does DAAD require?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "r4",
+    "run": 3,
+    "program": null,
+    "question": "Which documents specific to Tunisian applicants does DAAD require?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  },
+  {
+    "id": "r5",
+    "run": 1,
+    "program": null,
+    "question": "What are the admission requirements of the Marine Biology master at the University of Hamburg?",
+    "passed": true,
+    "contains": null,
+    "answer": "I don't have enough information in the indexed sources to answer this question.",
+    "citations": [],
+    "found": false
+  }
+]
