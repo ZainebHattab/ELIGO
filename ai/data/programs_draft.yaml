@@ -4,7 +4,7 @@
 # plus the Tuebingen exemption text pasted by Zaineb on 2026-11-11.
 # Rules: null = not in the sources (nothing invented). "PROPOSED" = my suggestion, needs your decision.
 # `status` is COMPUTED by the app (change 37), so it is not written here.
-# Scheme-level documents stay on the scheme (Documents sheet). Only program-specific items are listed below.
+# Documents: scheme-level ones are in schemes_draft.yaml; program-level ones are listed below (SH has none at scheme level because the master and PhD lists differ). Each item is a plain string or {name, note, source, page}; source is an id from sources/manifest.yaml.
 
 programs:
 
@@ -121,7 +121,15 @@ programs:
     declarations:
       - "Nomination by the Tunisian sending partner (the sending partner deadline may be earlier)"
       - "Host language level and any entrance exam to confirm"
-    required_documents: []              # nothing program-specific in the sources
+    required_documents:
+      - {name: "Online application form and recent photo", note: "Filled in English; photo taken within the last 2 years", source: sh_call_ba_ma_2027_28, page: 13}
+      - {name: "Motivation letter", note: "Min 1 page, Times New Roman 12, in the programme language or Hungarian", source: sh_call_ba_ma_2027_28, page: 13}
+      - {name: "Proof of language proficiency", note: "Level set by the host institution; translation only if not in the programme language. ELTE page: certificate preferred, not required", source: sh_call_ba_ma_2027_28, page: 13}
+      - {name: "Bachelor's degree certificate", note: "Translation if needed. If in last semester: signed declaration by 15 Jan 2027, certificate by 1 Aug 2027", source: sh_call_ba_ma_2027_28, page: "14, 16"}
+      - {name: "Transcript of records", note: "All semesters of the highest level of study; translation if needed", source: sh_call_ba_ma_2027_28, page: 14}
+      - {name: "Passport data page (or national ID card)", note: "National ID card only if you have no passport yet", source: sh_call_ba_ma_2027_28, page: 14}
+      - {name: "Acceptance of the Statement for Application", note: "Accepted in the online system only; do not upload a signed scan", source: sh_call_ba_ma_2027_28, page: 14}
+      - {name: "Online entrance test (programming task)", note: "Upload the source code. Date and length not stated", source: elte_cs_ai_page}
 
   - slug: prg-s07                       # PROPOSED
     name: "PhD in Computer Science"
@@ -147,7 +155,17 @@ programs:
     date_checked: 2026-11-09
     declarations:
       - "Supervisor, research plan and master degree required (SH PhD rules)"
-    required_documents: []              # research plan, recommendation and supervisor statement are on the SH PhD scheme list
+    required_documents:
+      - {name: "Online application form and recent photo", note: "Filled in English; photo taken within the last 2 years", source: sh_call_phd_2027_28, page: 12}
+      - {name: "Motivation letter", note: "Min 1 page, Times New Roman 12, in the programme language or Hungarian", source: sh_call_phd_2027_28, page: 12}
+      - {name: "Proof of English proficiency (B2)", note: "E.g. IELTS 5.5 or TOEFL iBT 72. For an MSc taught in English, a university document on the language of instruction can replace it", source: szeged_phd_cs_page}
+      - {name: "Master's degree certificate", note: "Translation if needed. If in last semester: signed declaration and bachelor's degree by 15 Jan 2027, master's certificate by 1 Aug 2027", source: sh_call_phd_2027_28, page: "12, 15"}
+      - {name: "Transcript of records", note: "All semesters of the highest level of study; translation if needed", source: sh_call_phd_2027_28, page: 13}
+      - {name: "Passport data page (or national ID card)", note: "National ID card only if you have no passport yet", source: sh_call_phd_2027_28, page: 13}
+      - {name: "Acceptance of the Statement for Application", note: "Accepted in the online system only; do not upload a signed scan", source: sh_call_phd_2027_28, page: 13}
+      - {name: "Research plan", note: "Min 2 pages, Times New Roman 12, programme language; checked for plagiarism", source: sh_call_phd_2027_28, page: 12}
+      - {name: "Two letters of recommendation", note: "Szeged page lists 2; the SH call asks for a signed letter from an academic tutor or supervisor with a scientific degree", source: sh_call_phd_2027_28, page: "12-13"}
+      - {name: "Supervisor's statement", note: "Szeged lists it as required. Due 15 Mar 2027; by 15 Jan 2027 upload a declaration that it will follow", source: sh_call_phd_2027_28, page: "12-13"}
 
 # ---------------------------------------------------------------------------
 # Program-level criteria (scope: program). Scheme-level criteria stay in the engine CSV.

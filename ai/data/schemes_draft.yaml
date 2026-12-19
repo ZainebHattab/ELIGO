@@ -1,4 +1,5 @@
 # DRAFT. Values come only from the CSV "source" and "note" columns. Fill the two FILL urls.
+# required_documents (optional per scheme): same item format as in programs_draft.yaml. A scheme without the key keeps whatever is in the database.
 schemes:
   - slug: daad
     name: "DAAD study scholarships"
@@ -7,6 +8,15 @@ schemes:
     tracks: [master]
     source_url: "https://www.daad.tn/en/find-funding/scholarship-database/"   # database root (D-M05: attach entry URL)
     date_checked: 2026-11-10
+    required_documents:
+      - {name: "Tabular CV", note: "Max 3 pages", source: daad_master_entry, page: 4}
+      - {name: "Motivation letter", note: "1 to 3 pages", source: daad_master_entry, page: "4-5"}
+      - {name: "Letter of admission to the study programme", note: "If not yet received, submit it before the funding period begins", source: daad_master_entry, page: 5}
+      - {name: 'Form "Information about your preferred master programmes"', note: "For a second degree or a master's programme in Germany", source: daad_master_entry, page: 5}
+      - {name: "Transcript of records with individual grades", source: daad_master_entry, page: 5}
+      - {name: "University degree certificate", note: "If you have not yet graduated, submit it by the time funding starts", source: daad_master_entry, page: 5}
+      - {name: "One letter of recommendation", note: "Recent, from a university teacher", source: daad_master_entry, page: 5}
+      - {name: "Translations", note: "German or English if your documents are in another language; DAAD may request certified copies", source: daad_master_entry, page: 4}
   - slug: campus_france_eiffel
     name: "Campus France Eiffel"
     operator: "Campus France"             # TO CONFIRM
@@ -14,6 +24,17 @@ schemes:
     tracks: [master, phd]
     source_url: "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"                    # official guide URL (CSV only names the PDF file)
     date_checked: 2026-11-10
+    required_documents:
+      - {name: "ID copy (surname, first name, date of birth)", source: eiffel_guide_2027, page: 9}
+      - {name: "CV", note: "Max 2 pages, French or English", source: eiffel_guide_2027, page: 9}
+      - {name: "Diplomas and ranking", note: "Copies of latest diplomas with date, specialty and honours", source: eiffel_guide_2027, page: 10}
+      - {name: "Language certificate or diploma", note: "If applicable", source: eiffel_guide_2027, page: 10}
+      - {name: "Transcripts of the last 3 years", note: "Studies in France or abroad", source: eiffel_guide_2027, page: 10}
+      - {name: "Professional project", note: "1 to 2 pages, French or English", source: eiffel_guide_2027, page: 10}
+      - {name: "Signed candidate commitment charter", note: "Declaration and commitment of the candidate", source: eiffel_guide_2027, page: 10}
+      - {name: "Double-degree agreement", note: "If double degree; the institution attaches it", source: eiffel_guide_2027, page: 10}
+      - {name: "Programme curriculum and full calendar", source: eiffel_guide_2027, page: 10}
+      - {name: "MSc accreditation and accreditation number", note: "If applicable", source: eiffel_guide_2027, page: 10}
   - slug: stipendium_hungaricum
     name: "Stipendium Hungaricum"
     operator: "Stipendium Hungaricum"     # TO CONFIRM

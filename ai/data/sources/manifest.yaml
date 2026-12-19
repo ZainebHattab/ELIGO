@@ -69,6 +69,7 @@
   date_checked: 2026-12-15
   scheme_slug: campus_france_eiffel
   program_slugs: [prg-e01]
+  note: "transcribed from screenshots of the official page"
 
 - id: elte_cs_ai_page
   title: "ELTE - Computer Science MSc, Artificial Intelligence specialization"
