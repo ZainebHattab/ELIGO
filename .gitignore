@@ -9,4 +9,4 @@ staticfiles/
 .idea/
 .vscode/
 ai/data/cache/
-media/
+media/media/

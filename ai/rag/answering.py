@@ -1,4 +1,4 @@
-"""RAG assistant (Sprint 3, gate G4). Skeleton only: returns the "I don't know" state."""
+﻿"""RAG assistant (Sprint 3, gate G4). Skeleton only: returns the "I don't know" state."""
 from __future__ import annotations
 import os
 from ..types import AnswerResult
@@ -26,9 +26,6 @@ def answer_question_stub(question: str, program_id: int | None = None) -> Answer
     }
 
 
-def index_source(source_id: int, file_path: str, program_id: int | None = None) -> dict:
-    """Outside the frozen contract. Will return {"chunks": int} (task A9)."""
-    raise NotImplementedError("index_source is planned for Sprint 3 (G5).")
 
 def get_rag_mode() -> str:
     """'stub' (default) or 'live'. Read at call time so tests can change it."""
