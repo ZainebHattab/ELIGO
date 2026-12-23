@@ -110,7 +110,7 @@ class ChatViewTests(TestCase):
     def test_i_dont_know_state_is_shown(self, mock_answer):
         mock_answer.return_value = NOT_FOUND
         self.client.force_login(self.user)
-        self.assertContains(self.client.post(self.url, {"question": "Off topic"}), "I don't know.")
+        self.assertContains(self.client.post(self.url, {"question": "Off topic"}), "I don't know based on the available sources.")
 
     def test_empty_post_shows_an_error_and_stores_nothing(self, mock_answer):
         self.client.force_login(self.user)

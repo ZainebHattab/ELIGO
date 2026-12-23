@@ -6,3 +6,6 @@ python-dotenv>=1.0
 pgvector>=0.3
 pypdf>=4.0
 google-genai
+weasyprint>=66
+whitenoise>=6.9
+gunicorn>=23

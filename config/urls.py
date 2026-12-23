@@ -11,4 +11,5 @@ urlpatterns = [
     path("matches/", include("matching.urls")),
     path("applications/", include("applications.urls")),
     path("assistant/", include("assistant.urls")),
+    path("documents/", include("generation.urls")),
 ]

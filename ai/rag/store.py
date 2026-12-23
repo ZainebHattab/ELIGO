@@ -33,14 +33,17 @@ CREATE TABLE IF NOT EXISTS rag_chunk (
 
 @contextmanager
 def connect() -> Iterator[psycopg.Connection]:
-    conn = psycopg.connect(
-        host=os.environ.get("DB_HOST", "db"),
-        port=os.environ.get("DB_PORT", "5432"),
-        dbname=os.environ["POSTGRES_DB"],
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        autocommit=True,
-    )
+    if os.environ.get("DATABASE_URL"):  # hosted Postgres (Render, Railway)
+        conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
+    else:
+        conn = psycopg.connect(
+            host=os.environ.get("DB_HOST", "db"),
+            port=os.environ.get("DB_PORT", "5432"),
+            dbname=os.environ["POSTGRES_DB"],
+            user=os.environ["POSTGRES_USER"],
+            password=os.environ["POSTGRES_PASSWORD"],
+            autocommit=True,
+        )
     try:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
         conn.commit()

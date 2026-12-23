@@ -62,5 +62,9 @@
       {% endfor %}
     </div>
   </div>
+  <p class="small text-muted mt-3">
+    <a href="{% url 'document_list' %}?program={{ application.program.pk }}">Write the letter or CV</a>
+    &middot; <a href="{% url 'chat' %}?program={{ application.program.pk }}">Ask the assistant</a>
+  </p>
 </div>
 {% endblock %}
