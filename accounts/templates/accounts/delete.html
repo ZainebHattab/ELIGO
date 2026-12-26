@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Delete my account - ELIGO{% endblock %}
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <h1 class="h3 mb-3">Delete my account</h1>
+  <div class="alert alert-danger">
+    <p class="mb-2">This permanently deletes, and cannot be undone:</p>
+    <ul class="mb-0">
+      <li>your account ({{ user.email }}) and your profile</li>
+      <li>{{ counts.applications }} application{{ counts.applications|pluralize }} and their checklists</li>
+      <li>{{ counts.messages }} assistant message{{ counts.messages|pluralize }}</li>
+      <li>{{ counts.documents }} letter{{ counts.documents|pluralize }} and CV{{ counts.documents|pluralize }}</li>
+    </ul>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-danger">Delete my account</button>
+      <a href="{% url 'profile_edit' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -10,11 +10,15 @@
   <p class="text-muted">{{ program.institution }} &middot; {{ program.get_country_display }} &middot; {{ program.scheme.name }}</p>
   <div class="alert alert-light border">{{ message }}</div>
   {% if user.is_authenticated %}
-    <p class="small text-muted">Matching will show here whether you are eligible.</p>
-    <form method="post" action="{% url 'application_start' program.pk %}" class="mb-3">
-      {% csrf_token %}
-      <button class="btn btn-primary btn-sm">Start or continue my application</button>
-    </form>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <form method="post" action="{% url 'application_start' program.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-primary btn-sm">Start or continue my application</button>
+      </form>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'matches' %}">Am I eligible?</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'chat' %}?program={{ program.pk }}">Ask the assistant</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'document_list' %}?program={{ program.pk }}">Letter &amp; CV</a>
+    </div>
   {% else %}
   <div class="alert alert-primary">
     Want to know if you are eligible?

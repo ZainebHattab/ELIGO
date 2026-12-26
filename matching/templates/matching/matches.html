@@ -44,6 +44,13 @@
               {% for item in m.result.missing %}<li><span class="badge text-bg-light">{{ item.source|title }}</span> {{ item.text }}</li>{% endfor %}
             </ul>
           {% endif %}
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'program_detail' m.program.slug %}">Details</a>
+            <form method="post" action="{% url 'application_start' m.program.pk %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-primary">Start application</button>
+            </form>
+          </div>
         </div>
       </div>
     {% endfor %}

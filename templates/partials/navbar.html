@@ -17,6 +17,7 @@
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'profile_edit' %}active{% endif %}" href="{% url 'profile_edit' %}">Profile</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'matches' %}active{% endif %}" href="{% url 'matches' %}">Matches</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.app_name == 'applications' or request.resolver_match.url_name == 'application_list' or request.resolver_match.url_name == 'application_detail' %}active{% endif %}" href="{% url 'application_list' %}">Applications</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name|default:''|slice:':8' == 'document' %}active{% endif %}" href="{% url 'document_list' %}">Letter &amp; CV</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'chat' %}active{% endif %}" href="{% url 'chat' %}">Assistant</a></li>
         {% endif %}
       </ul>

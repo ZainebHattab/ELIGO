@@ -1,0 +1,38 @@
+# Render Blueprint: New > Blueprint, pick this repo. Creates the database and the web service.
+# After the first deploy, set LLM_API_KEY in the dashboard if you want RAG_MODE=live.
+databases:
+  - name: eligo-db
+    plan: free
+    databaseName: eligo
+    user: eligo
+
+services:
+  - type: web
+    name: eligo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eligo-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: RAG_MODE
+        value: stub
+      - key: GENERATION_MODE
+        value: stub
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: LLM_API_KEY
+        sync: false

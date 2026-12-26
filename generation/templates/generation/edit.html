@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }} - ELIGO{% endblock %}
+{% block content %}
+<div class="col-lg-9 mx-auto">
+  <a href="{% url 'document_list' %}" class="small">&larr; Letter &amp; CV</a>
+  <div class="d-flex justify-content-between align-items-start gap-3 mt-2 mb-3">
+    <div>
+      <h1 class="h3 mb-1">{{ doc.title }}</h1>
+      {% if doc.program %}<p class="text-muted mb-0">{{ doc.program.institution }} &middot; {{ doc.program.scheme.name }}</p>{% endif %}
+    </div>
+    <a class="btn btn-outline-primary" href="{% url 'document_pdf' doc.pk %}">Export PDF</a>
+  </div>
+
+  {% if has_placeholders %}
+    <div class="alert alert-info small">Replace every part in <strong>[square brackets]</strong> with your own details before sending. ELIGO never invents facts you did not give it.</div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" for="heading">{% if doc.kind == "cv" %}Name at the top{% else %}Signature{% endif %}</label>
+      <input id="heading" name="heading" class="form-control" maxlength="150" value="{{ doc.heading }}">
+    </div>
+
+    {% if doc.kind == "letter" %}
+      <label class="form-label" for="text">Letter</label>
+      <textarea id="text" name="text" class="form-control font-letter" rows="22">{{ doc.text }}</textarea>
+    {% else %}
+      <p class="small text-muted">One line per item. Clear a section's title and lines to remove it.</p>
+      {% for s in sections %}
+        <div class="card mb-2"><div class="card-body">
+          <input name="section_title" class="form-control fw-semibold mb-2" value="{{ s.title }}" aria-label="Section title">
+          <textarea name="section_lines" class="form-control" rows="{{ s.rows }}" aria-label="{{ s.title }} lines">{{ s.body }}</textarea>
+        </div></div>
+      {% endfor %}
+      <div class="card mb-2 border-dashed"><div class="card-body">
+        <input name="section_title" class="form-control mb-2" placeholder="New section title (optional)" aria-label="New section title">
+        <textarea name="section_lines" class="form-control" rows="2" placeholder="Lines of the new section" aria-label="New section lines"></textarea>
+      </div></div>
+    {% endif %}
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-primary">Save</button>
+      <a class="btn btn-outline-secondary" href="{% url 'document_pdf' doc.pk %}">Export PDF</a>
+    </div>
+  </form>
+
+  <form method="post" action="{% url 'document_delete' doc.pk %}" class="mt-4" onsubmit="return confirm('Delete this document?');">
+    {% csrf_token %}
+    <button class="btn btn-link text-danger p-0 small">Delete this document</button>
+  </form>
+</div>
+{% endblock %}

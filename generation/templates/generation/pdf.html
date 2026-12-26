@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<style>
+  @page { size: A4; margin: 2cm 2cm 2.2cm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #888; } }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2933; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; color: #1e4d8c; }
+  .contact { color: #555; margin-bottom: 14pt; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; color: #1e4d8c;
+       border-bottom: 1px solid #c9d6e8; padding-bottom: 2pt; margin: 14pt 0 5pt; }
+  ul { margin: 0; padding-left: 14pt; }
+  li { margin-bottom: 2pt; }
+  .letter p { margin: 0 0 9pt; text-align: justify; }
+  .meta { color: #555; margin-bottom: 18pt; }
+</style>
+</head>
+<body>
+{% if doc.kind == "cv" %}
+  <h1>{{ doc.heading }}</h1>
+  <div class="contact">{{ email }}</div>
+  {% for s in doc.sections %}
+    <h2>{{ s.title }}</h2>
+    {% if s.lines|length == 1 and s.title == "Profile" %}<p>{{ s.lines.0 }}</p>
+    {% else %}<ul>{% for line in s.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+{% else %}
+  <div class="meta">{{ doc.heading }}<br>{{ email }}<br>{% now "j F Y" %}</div>
+  <div class="letter">{{ doc.text|linebreaks }}</div>
+{% endif %}
+</body>
+</html>

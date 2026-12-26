@@ -1,7 +1,10 @@
 .git
 .env
-__pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-.ruff_cache/
+**/__pycache__
+.pytest_cache
+.ruff_cache
+media
+staticfiles
+ai/data/cache
+notebooks
+profiles_backup.json

@@ -33,14 +33,17 @@ CREATE TABLE IF NOT EXISTS rag_chunk (
 
 @contextmanager
 def connect() -> Iterator[psycopg.Connection]:
-    conn = psycopg.connect(
-        host=os.environ.get("DB_HOST", "db"),
-        port=os.environ.get("DB_PORT", "5432"),
-        dbname=os.environ["POSTGRES_DB"],
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        autocommit=True,
-    )
+    if os.environ.get("DATABASE_URL"):  # hosted Postgres (Render, Railway)
+        conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
+    else:
+        conn = psycopg.connect(
+            host=os.environ.get("DB_HOST", "db"),
+            port=os.environ.get("DB_PORT", "5432"),
+            dbname=os.environ["POSTGRES_DB"],
+            user=os.environ["POSTGRES_USER"],
+            password=os.environ["POSTGRES_PASSWORD"],
+            autocommit=True,
+        )
     try:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
         conn.commit()
@@ -94,7 +97,7 @@ def search(
     """Top-k by cosine similarity. With a program: its own chunks + scheme-level chunks (no program tag)."""
     rows = conn.execute(
         """
-        SELECT source_id, title, page, url, date_checked, content, 1 - (embedding <=> %(v)s) AS score
+        SELECT source_id, title, page, url, date_checked, content, 1 - (embedding <=> %(v)s) AS score, chunk_index
         FROM rag_chunk
         WHERE %(p)s::text IS NULL
            OR %(p)s::text = ANY(program_slugs)
@@ -106,10 +109,23 @@ def search(
     ).fetchall()
     return [
         {"source_id": r[0], "title": r[1], "page": r[2], "url": r[3],
-         "date_checked": str(r[4]) if r[4] else None, "content": r[5], "score": float(r[6])}
+         "date_checked": str(r[4]) if r[4] else None, "content": r[5], "score": float(r[6]), "chunk_index": r[7]}
         for r in rows
     ]
 
 def delete_source(conn: psycopg.Connection, source_id: str) -> int:
     """Delete every chunk of one source. Returns the number of rows removed."""
     return conn.execute("DELETE FROM rag_chunk WHERE source_id = %s", (source_id,)).rowcount
+
+def chunks_at(conn: psycopg.Connection, source_id: str, indexes: list[int]) -> list[dict]:
+    """Chunks of one source at the given positions (no score)."""
+    rows = conn.execute(
+        "SELECT source_id, title, page, url, date_checked, content, chunk_index FROM rag_chunk"
+        " WHERE source_id = %s AND chunk_index = ANY(%s)",
+        (source_id, indexes),
+    ).fetchall()
+    return [
+        {"source_id": r[0], "title": r[1], "page": r[2], "url": r[3],
+         "date_checked": str(r[4]) if r[4] else None, "content": r[5], "chunk_index": r[6]}
+        for r in rows
+    ]
