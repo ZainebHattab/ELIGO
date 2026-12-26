@@ -125,13 +125,19 @@ def generation_facts(profile: dict) -> dict:
     """The whitelisted part of the profile, the only data that may leave ELIGO."""
     return {k: profile.get(k) for k in GENERATION_INPUT if profile.get(k) not in (None, "", [])}
 
+_LEVEL_WORDS = {"Master": "master's", "PhD": "PhD"}
 
+
+def _level_word(level: str) -> str:
+    """'Master' -> "master's"; 'PhD' keeps its capitals."""
+    return _LEVEL_WORDS.get(level, level.lower())
 # --- CV ----------------------------------------------------------------------------------------
 
 def _summary_line(profile: dict, program: dict) -> str:
     p = _program_bits(program)
     level = _short(_label(profile, "current_level"))
-    who = f"{level} student" if level and profile.get("current_level") != "none" else "Graduate"
+    word = _level_word(level)
+    who = f"{word[:1].upper()}{word[1:]} student" if level and profile.get("current_level") != "none" else "Graduate"
     line = f"{who} in {_field_phrase(profile)}"
     if profile.get("year_of_study"):
         line += f", year {profile['year_of_study']}"
@@ -219,10 +225,10 @@ def _template_letter(profile: dict, program: dict) -> str:
 
     if level and profile.get("current_level") != "none":
         article = "an" if level[0].lower() in "aeiou" else "a"
-        intro_who = f"{article} {level.lower()} student in {field}"
+        intro_who = f"{article} {_level_word(level)} student in {field}"
     else:
         intro_who = f"a graduate in {field}"
-    funding = f" with the support of the {p['scheme']} programme" if p["scheme"] else ""
+    funding = f", and for funding under {p['scheme']}" if p["scheme"] else ""
     paragraphs = [
         "Dear Selection Committee,",
         f"I am {intro_who}, and I am writing to apply for {p['name']} at {p['institution']}{funding}. "
@@ -248,12 +254,13 @@ def _template_letter(profile: dict, program: dict) -> str:
             "where I learned [what you learned that you will bring to the program]."
         )
 
-    why = f"in particular {', '.join(interests[:3])}" if interests else "[the courses, labs or research groups that attract you]"
+    interest_sentence = f" My interests include {', '.join(interests[:3])}." if interests else ""
     lang_sentence = ""
     if langs:
-        lang_sentence = f" My level in the language of instruction ({langs[0].get('cefr_level') or '[level]'}) will let me follow the courses from the first day."
+        lang_sentence = f" My level in the language of instruction is {langs[0].get('cefr_level') or '[level]'}."
     paragraphs.append(
-        f"I chose {p['name']} because of what it offers, {why}.{lang_sentence} "
+        f"I chose {p['name']} because of [the courses, labs or research groups that attract you]."
+        f"{interest_sentence}{lang_sentence} "
         "After the program, I plan to [your career goal], and I want to contribute to [a sector or community you care about]."
     )
     paragraphs.append(
@@ -261,7 +268,6 @@ def _template_letter(profile: dict, program: dict) -> str:
         f"Yours sincerely,\n{NAME_PLACEHOLDER}"
     )
     return "\n\n".join(paragraphs)
-
 
 def generate_letter(profile: dict, program: dict) -> LetterResult:
     """A motivation letter draft for one program, to be edited by the student."""
