@@ -25,7 +25,11 @@ services:
       - key: DEMO_PASSWORD
         generateValue: true
       - key: RAG_MODE
-        value: stub
+        value: live
+      - key: RAG_TOP_K
+        value: "5"
+      - key: RAG_MIN_SCORE
+        value: "0.65"
       - key: GENERATION_MODE
         value: stub
       - key: LLM_PROVIDER
