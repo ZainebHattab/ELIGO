@@ -1,0 +1,67 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: eligo
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password  # throwaway database, deleted after the run
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d eligo"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: django-insecure-ci-only
+      DJANGO_DEBUG: "True"
+      POSTGRES_DB: eligo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ci-only-password
+      DB_HOST: localhost
+      RAG_MODE: stub
+      GENERATION_MODE: stub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system libraries (PDF export)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  publish-image:
+    needs: test  # only runs if the tests pass
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/zainebhattab/eligo:latest
+            ghcr.io/zainebhattab/eligo:${{ github.sha }}
